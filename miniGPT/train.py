@@ -24,16 +24,16 @@ learning_rate = 3e-4
 block_size = 256
 batch_size = 64
 start_step = 0
-train_model = True
-nb_train_iter = 100
-eval_interval = 10
-eval_iter = 200
+train_model = False
+nb_train_iter = 500
+eval_interval = 250
+eval_iter = 50
 num_embeddings = 384 #Needs to be divisible by num_head
 num_head = 6
 num_layer = 6
 dropout = 0.2
 #Check if GPU is available and supported otherwise uses cpu
-device = 'cuda' if (torch.cuda.is_available() and torch.cuda.get_device_capability(0) == 1) else 'cpu'
+device = 'cuda' if (torch.cuda.is_available() and torch.cuda.is_available() == 1) else 'cpu'
 
 class Head(nn.Module):
     #Single head attention
@@ -235,6 +235,6 @@ if train_model:
 model.eval()
 with torch.no_grad():
     context = torch.zeros((1,1), dtype=torch.long, device=device)
-    generated = model.generate(context, max_new_token=1000)
+    generated = model.generate(context, max_new_token=10000)
 
     print(decode(generated[0].tolist()))
