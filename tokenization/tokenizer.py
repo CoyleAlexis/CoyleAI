@@ -7,9 +7,9 @@ with open("text.txt", "r", encoding="utf-8") as file:
     text = file.read()
 tokens = text.encode("utf-8") # raw bytesexi
 tokens = list(map(int, tokens))
-#Same regex used for gpt2
-gpt2pat = re.compile(r"""'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+""")
-chunks = re.findall(gpt2pat, text)
+#Same regex used for the cl100k_base tokenizer used by GPT-4 model
+token_regex = re.compile(r"""'(?i:[sdmt]|ll|ve|re)|[^\r\n\p{L}\p{N}]?+\p{L}++|\p{N}{1,3}+| ?[^\s\p{L}\p{N}]++[\r\n]*+|\s++$|\s*[\r\n]|\s+(?!\S)|\s""")
+chunks = re.findall(token_regex, text)
 ids = [list(chunk.encode("utf-8")) for chunk in chunks]
 
 def get_stats(sequence):
@@ -137,7 +137,7 @@ def decode(ids):
     return text
 
 def encode(text):
-    chunks = re.findall(gpt2pat, text)
+    chunks = re.findall(token_regex, text)
     ids = []
     for chunk in chunks:
         tokens = list(chunk.encode("utf-8"))
