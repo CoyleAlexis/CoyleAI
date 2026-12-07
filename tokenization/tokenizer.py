@@ -1,17 +1,17 @@
 import regex as re
 import time
 import csv
+import json
 import matplotlib.pyplot as plt
+from pathlib import Path
 #Converts the encoding to utf-8 to avoid errors
 with open("text.txt", "r", encoding="utf-8") as file:
     text = file.read()
-tokens = text.encode("utf-8") # raw bytesexi
-tokens = list(map(int, tokens))
 #Same regex used for gpt2
 gpt2pat = re.compile(r"""'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+""")
 chunks = re.findall(gpt2pat, text)
 ids = [list(chunk.encode("utf-8")) for chunk in chunks]
-
+loaded_merges = False
 def get_stats(sequence):
     counts = {}
     for ids in sequence:
@@ -21,7 +21,6 @@ def get_stats(sequence):
     return counts
 
 stats = get_stats(ids)
-top_pair = max(stats, key=stats.get)
 
 def merge(ids, pair, index):
     newids = []
@@ -44,92 +43,103 @@ history = []
 
 initial_token_count = sum(len(sequence) for sequence in ids)
 start_time = time.perf_counter()
+file_path = Path("merges.json")
 
-for i in range(num_merges):
-    stats = get_stats(ids)
+if file_path.is_file():
+    loaded_merges = True
+    print("Rebuilding merges...")
+    with open("merges.json",  "r", encoding="utf-8") as f:
+        old_merges = json.load(f)
+        for i, pair in enumerate(old_merges):
+            merges[tuple(pair)] = 256 + i
 
-    if not stats:
-        break
+else:
+    for i in range(num_merges):
+        stats = get_stats(ids)
 
-    pair = max(stats, key=stats.get)
-    frequency = stats[pair]
+        if not stats:
+            break
 
-    index = 256 + i
+        pair = max(stats, key=stats.get)
+        frequency = stats[pair]
 
-    ids = [merge(sequence, pair, index) for sequence in ids]
-    merges[pair] = index
+        index = 256 + i
 
-    elapsed_time = time.perf_counter() - start_time
-    remaining_tokens = sum(len(sequence) for sequence in ids)
-    history.append({
-        "merge_number": i + 1,
-        "token_id": merge,
-        "pair": pair,
-        "frequency": frequency,
-        "remaining_tokens": remaining_tokens,
-        "elapsed_time": elapsed_time
-    })
+        ids = [merge(sequence, pair, index) for sequence in ids]
+        merges[pair] = index
 
-    print(f"Merge {i+1}/{num_merges} | "
-          f"Token ID: {index} | "
-          f"Frequency: {frequency} | "
-          f"Time: {elapsed_time:.4f}s")
+        elapsed_time = time.perf_counter() - start_time
+        remaining_tokens = sum(len(sequence) for sequence in ids)
+        history.append({
+            "merge_number": i + 1,
+            "token_id": index,
+            "pair": pair,
+            "frequency": frequency,
+            "remaining_tokens": remaining_tokens,
+            "elapsed_time": elapsed_time
+        })
 
-total_time = time.perf_counter() - start_time
+        print(f"Merge {i+1}/{num_merges} | "
+            f"Token ID: {index} | "
+            f"Frequency: {frequency} | "
+            f"Time: {elapsed_time:.4f}s")
+    #Saves merges in a json file
+    with open("merges.json", "w", encoding="utf-8") as f:
+        json.dump(list(merges.keys()), f)
 
-print(f"\nTraining completed in {total_time:.2f} seconds")
-print(f"Initial tokens: {initial_token_count}")
-print(f"Final tokens: {sum(len(sequence) for sequence in ids)}")
-print(f"Total merges: {len(merges)}")
+    total_time = time.perf_counter() - start_time
 
+    print(f"\nTraining completed in {total_time:.2f} seconds")
+    print(f"Initial tokens: {initial_token_count}")
+    print(f"Final tokens: {sum(len(sequence) for sequence in ids)}")
+    print(f"Total merges: {len(merges)}")
 
-#========================================
-merge_numbers = [item["merge_number"] for item in history]
-remaining_tokens = [item["remaining_tokens"] for item in history]
-elapsed_times = [item["elapsed_time"] for item in history]
-frequencies = [item["frequency"] for item in history]
-
-fig, axes = plt.subplots(3,1, figsize=(12,24))
-
-#Token count reduction
-axes[0].plot(merge_numbers, remaining_tokens)
-axes[0].set_title("Token Count During BPE Training", pad=15)
-axes[0].set_xlabel("Number of merges")
-axes[0].set_ylabel("Remaining tokens")
-axes[0].grid(True)
-
-#Training time
-axes[1].plot(merge_numbers, elapsed_times)
-axes[1].set_title("Cumulative Training Time", pad=15)
-axes[1].set_xlabel("Number of merges")
-axes[1].set_ylabel("Elapsed time (seconds)")
-axes[1].grid(True)
-
-#Frequency of merged pairs
-axes[2].plot(merge_numbers, frequencies)
-axes[2].set_title("Frequency of Each Merged Pair", pad=15)
-axes[2].set_xlabel("Number of merges")
-axes[2].set_ylabel("Pair frequency")
-axes[2].grid(True)
-
-plt.tight_layout()
-plt.savefig("tokenizer_training.png", dpi=300)
-plt.show()
-#========================================
-
-#Builds vocab
 vocab = {index: bytes([index]) for index in range(256)}
 for(position0, position1), index in merges.items():
-    vocab[index] = vocab[position0] + vocab[position1]
+     vocab[index] = vocab[position0] + vocab[position1]
+#========================================
+if loaded_merges == False:
+    merge_numbers = [item["merge_number"] for item in history]
+    remaining_tokens = [item["remaining_tokens"] for item in history]
+    elapsed_times = [item["elapsed_time"] for item in history]
+    frequencies = [item["frequency"] for item in history]
 
-#Exports vocab to CSV file
-with open("vocabulary.csv", "w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file)
+    fig, axes = plt.subplots(3,1, figsize=(12,24))
 
-    writer.writerow(["Token ID, Token bytes", "Decoded text"])
-    for token_id, token_bytes in vocab.items():
-        writer.writerow([token_id, repr(token_bytes), token_bytes.decode("utf-8", errors="replace")])
+    #Token count reduction
+    axes[0].plot(merge_numbers, remaining_tokens)
+    axes[0].set_title("Token Count During BPE Training", pad=15)
+    axes[0].set_xlabel("Number of merges")
+    axes[0].set_ylabel("Remaining tokens")
+    axes[0].grid(True)
 
+    #Training time
+    axes[1].plot(merge_numbers, elapsed_times)
+    axes[1].set_title("Cumulative Training Time", pad=15)
+    axes[1].set_xlabel("Number of merges")
+    axes[1].set_ylabel("Elapsed time (seconds)")
+    axes[1].grid(True)
+
+    #Frequency of merged pairs
+    axes[2].plot(merge_numbers, frequencies)
+    axes[2].set_title("Frequency of Each Merged Pair", pad=15)
+    axes[2].set_xlabel("Number of merges")
+    axes[2].set_ylabel("Pair frequency")
+    axes[2].grid(True)
+
+    plt.tight_layout()
+    plt.savefig("tokenizer_training.png", dpi=300)
+    plt.show()
+
+
+    #Exports vocab to CSV file
+    with open("vocabulary.csv", "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+
+        writer.writerow(["Token ID", "Token bytes", "Decoded text"])
+        for token_id, token_bytes in vocab.items():
+            writer.writerow([token_id, repr(token_bytes), token_bytes.decode("utf-8", errors="replace")])
+#========================================
 
 def decode(ids):
     tokens = b"".join(vocab[index] for index in ids)
@@ -142,7 +152,7 @@ def encode(text):
     for chunk in chunks:
         tokens = list(chunk.encode("utf-8"))
         while len(tokens) >= 2:
-            stats = get_stats(ids)
+            stats = get_stats([tokens])
             if not stats:
                 break
 
