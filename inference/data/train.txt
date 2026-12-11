@@ -1,0 +1,419 @@
+Question: What is a token?
+Answer: A token is a small piece of text that a language model reads as a single unit. It can be a character, a part of a word, or a whole word, and each token is represented by an integer id.
+
+Question: What is a tokenizer?
+Answer: A tokenizer converts text into a list of token ids and converts ids back into text. The model never sees raw text, only these ids.
+
+Question: What is byte pair encoding?
+Answer: Byte pair encoding, or BPE, starts from single bytes and repeatedly merges the most frequent adjacent pair into a new token. After many merges, common words and word pieces become single tokens.
+
+Question: What is a vocabulary?
+Answer: The vocabulary is the full set of tokens a model knows. Its size is a hyperparameter: a larger vocabulary shortens sequences but makes the embedding and output layers bigger.
+
+Question: What is an embedding?
+Answer: An embedding is a vector of numbers that represents a token. The model learns these vectors during training so that tokens used in similar ways end up with similar vectors.
+
+Question: What is a neural network?
+Answer: A neural network is a function made of layers of simple units with adjustable numbers called weights. Training adjusts the weights so the network's outputs match the data.
+
+Question: What is a parameter?
+Answer: A parameter is a number inside the model that is learned during training, such as a weight or a bias. The size of a model is often described by its number of parameters.
+
+Question: What is a loss function?
+Answer: A loss function measures how wrong the model's predictions are with a single number. Training tries to make this number as small as possible.
+
+Question: What is cross-entropy loss?
+Answer: Cross-entropy loss measures how much probability the model gave to the correct next token. If the model gave the right token a high probability, the loss is low.
+
+Question: What is gradient descent?
+Answer: Gradient descent is a method that changes each parameter a little in the direction that lowers the loss. It repeats this many times until the model stops improving.
+
+Question: What is backpropagation?
+Answer: Backpropagation is the algorithm that computes the gradient of the loss with respect to every parameter. It applies the chain rule backward through the network.
+
+Question: What is the learning rate?
+Answer: The learning rate controls how large each update step is. If it is too high, training becomes unstable, and if it is too low, training is very slow.
+
+Question: What is a batch?
+Answer: A batch is a group of training examples processed together in one step. Using batches makes training faster and gives a smoother estimate of the gradient.
+
+Question: What is an epoch?
+Answer: An epoch is one full pass through the training data. Small models are often trained for many epochs, while very large models may see the data only once.
+
+Question: What is overfitting?
+Answer: Overfitting happens when a model memorizes the training data instead of learning general patterns. The training loss keeps falling while the validation loss starts to rise.
+
+Question: What is a validation set?
+Answer: A validation set is data held out from training. Measuring the loss on it shows how well the model works on text it has never seen.
+
+Question: What is dropout?
+Answer: Dropout randomly turns off some units during training. This reduces overfitting because the model cannot depend too much on any single unit.
+
+Question: What is a transformer?
+Answer: A transformer is a neural network architecture built from attention layers and feed-forward layers. It is the basis of most modern language models.
+
+Question: What is attention?
+Answer: Attention lets each token look at other tokens and decide which ones matter for its own representation. It works by comparing queries with keys and then mixing the values.
+
+Question: What is a causal mask?
+Answer: A causal mask stops each position from looking at tokens that come after it. This is necessary so that a model trained to predict the next token cannot cheat by seeing the answer.
+
+Question: What is the context window?
+Answer: The context window, or block size, is the maximum number of tokens the model can read at once. Text longer than this must be cut or summarized.
+
+Question: What are logits?
+Answer: Logits are the raw scores the model gives to every token in the vocabulary for the next position. They are not probabilities until they pass through softmax.
+
+Question: What is softmax?
+Answer: Softmax turns a list of scores into probabilities that are positive and add up to one. Higher scores get higher probabilities.
+
+Question: What is inference?
+Answer: Inference is using a trained model to produce output. For a language model, it means repeatedly predicting the next token and adding it to the text.
+
+Question: What is autoregressive generation?
+Answer: Autoregressive generation produces one token at a time, and each new token is added to the input for the next step. The loop continues until a stop token appears or a length limit is reached.
+
+Question: What is temperature?
+Answer: Temperature divides the logits before softmax. A low temperature makes the model pick the most likely tokens, and a high temperature makes the choices more random.
+
+Question: What is top-k sampling?
+Answer: Top-k sampling keeps only the k most likely tokens and samples from them. This prevents very unlikely tokens from being chosen.
+
+Question: What is a checkpoint?
+Answer: A checkpoint is a saved copy of a model's weights, and often its configuration, at some point in training. It lets you stop training and resume later, or run inference without training again.
+
+Question: What is fine-tuning?
+Answer: Fine-tuning continues training a pretrained model on a smaller, more specific dataset. It adapts the model to a task such as answering questions.
+
+Question: What is a hallucination?
+Answer: A hallucination is an answer that sounds confident but is false or unsupported. It happens because a language model predicts likely text, not verified facts.
+
+Question : Qu'est-ce qu'un token ?
+Réponse : Un token est un petit morceau de texte que le modèle lit comme une seule unité. Ce peut être un caractère, une partie de mot ou un mot entier, et chaque token est représenté par un identifiant entier.
+
+Question : Qu'est-ce qu'un tokenizer ?
+Réponse : Un tokenizer convertit un texte en liste d'identifiants de tokens et reconvertit les identifiants en texte. Le modèle ne voit jamais le texte brut, seulement ces identifiants.
+
+Question : Qu'est-ce que le byte pair encoding ?
+Réponse : Le byte pair encoding, ou BPE, part d'octets individuels et fusionne de façon répétée la paire adjacente la plus fréquente en un nouveau token. Après de nombreuses fusions, les mots courants et les morceaux de mots deviennent des tokens uniques.
+
+Question : Qu'est-ce qu'un vocabulaire ?
+Réponse : Le vocabulaire est l'ensemble des tokens que le modèle connaît. Sa taille est un hyperparamètre : un vocabulaire plus grand raccourcit les séquences, mais agrandit les couches d'embedding et de sortie.
+
+Question : Qu'est-ce qu'un embedding ?
+Réponse : Un embedding est un vecteur de nombres qui représente un token. Le modèle apprend ces vecteurs pendant l'entraînement pour que les tokens utilisés de façon semblable aient des vecteurs semblables.
+
+Question : Qu'est-ce qu'un réseau de neurones ?
+Réponse : Un réseau de neurones est une fonction faite de couches d'unités simples dont les poids sont ajustables. L'entraînement ajuste ces poids pour que les sorties du réseau correspondent aux données.
+
+Question : Qu'est-ce qu'un paramètre ?
+Réponse : Un paramètre est un nombre à l'intérieur du modèle qui est appris pendant l'entraînement, comme un poids ou un biais. La taille d'un modèle se décrit souvent par son nombre de paramètres.
+
+Question : Qu'est-ce qu'une fonction de perte ?
+Réponse : Une fonction de perte mesure à quel point les prédictions du modèle sont fausses, avec un seul nombre. L'entraînement cherche à rendre ce nombre le plus petit possible.
+
+Question : Qu'est-ce que la perte d'entropie croisée ?
+Réponse : La perte d'entropie croisée mesure la probabilité que le modèle a donnée au bon token suivant. Si le modèle donne une probabilité élevée au bon token, la perte est faible.
+
+Question : Qu'est-ce que la descente de gradient ?
+Réponse : La descente de gradient est une méthode qui modifie chaque paramètre un peu dans la direction qui diminue la perte. Elle se répète de nombreuses fois jusqu'à ce que le modèle cesse de s'améliorer.
+
+Question : Qu'est-ce que la rétropropagation ?
+Réponse : La rétropropagation est l'algorithme qui calcule le gradient de la perte par rapport à chaque paramètre. Il applique la règle de dérivation en chaîne en remontant le réseau.
+
+Question : Qu'est-ce que le taux d'apprentissage ?
+Réponse : Le taux d'apprentissage contrôle la taille de chaque pas de mise à jour. S'il est trop élevé, l'entraînement devient instable, et s'il est trop faible, il est très lent.
+
+Question : Qu'est-ce qu'un lot ?
+Réponse : Un lot, ou batch, est un groupe d'exemples d'entraînement traités ensemble en une seule étape. Les lots accélèrent l'entraînement et donnent une estimation plus stable du gradient.
+
+Question : Qu'est-ce qu'une époque ?
+Réponse : Une époque est un passage complet sur les données d'entraînement. Les petits modèles sont souvent entraînés pendant plusieurs époques, alors que de très grands modèles ne voient parfois les données qu'une seule fois.
+
+Question : Qu'est-ce que le surapprentissage ?
+Réponse : Le surapprentissage se produit quand un modèle mémorise les données d'entraînement au lieu d'apprendre des régularités générales. La perte d'entraînement continue de baisser pendant que la perte de validation se met à monter.
+
+Question : Qu'est-ce qu'un ensemble de validation ?
+Réponse : Un ensemble de validation est un ensemble de données mis de côté pendant l'entraînement. Mesurer la perte dessus montre comment le modèle se comporte sur du texte qu'il n'a jamais vu.
+
+Question : Qu'est-ce que le dropout ?
+Réponse : Le dropout désactive au hasard certaines unités pendant l'entraînement. Cela réduit le surapprentissage, car le modèle ne peut pas trop dépendre d'une seule unité.
+
+Question : Qu'est-ce qu'un transformer ?
+Réponse : Un transformer est une architecture de réseau de neurones construite à partir de couches d'attention et de couches feed-forward. C'est la base de la plupart des modèles de langage modernes.
+
+Question : Qu'est-ce que l'attention ?
+Réponse : L'attention permet à chaque token de regarder les autres tokens et de décider lesquels comptent pour sa propre représentation. Elle compare des requêtes avec des clés, puis mélange les valeurs.
+
+Question : Qu'est-ce qu'un masque causal ?
+Réponse : Un masque causal empêche chaque position de regarder les tokens qui viennent après elle. C'est nécessaire pour qu'un modèle entraîné à prédire le token suivant ne puisse pas tricher en voyant la réponse.
+
+Question : Qu'est-ce que la fenêtre de contexte ?
+Réponse : La fenêtre de contexte, ou taille de bloc, est le nombre maximal de tokens que le modèle peut lire à la fois. Un texte plus long doit être coupé ou résumé.
+
+Question : Que sont les logits ?
+Réponse : Les logits sont les scores bruts que le modèle attribue à chaque token du vocabulaire pour la position suivante. Ce ne sont pas encore des probabilités avant de passer par le softmax.
+
+Question : Qu'est-ce que le softmax ?
+Réponse : Le softmax transforme une liste de scores en probabilités positives dont la somme est égale à un. Les scores les plus élevés reçoivent les probabilités les plus élevées.
+
+Question : Qu'est-ce que l'inférence ?
+Réponse : L'inférence consiste à utiliser un modèle entraîné pour produire une sortie. Pour un modèle de langage, cela veut dire prédire le token suivant de façon répétée et l'ajouter au texte.
+
+Question : Qu'est-ce que la génération autorégressive ?
+Réponse : La génération autorégressive produit un token à la fois, et chaque nouveau token est ajouté à l'entrée de l'étape suivante. La boucle continue jusqu'à l'apparition d'un token d'arrêt ou jusqu'à une limite de longueur.
+
+Question : Qu'est-ce que la température ?
+Réponse : La température divise les logits avant le softmax. Une température basse fait choisir les tokens les plus probables, et une température élevée rend les choix plus aléatoires.
+
+Question : Qu'est-ce que l'échantillonnage top-k ?
+Réponse : L'échantillonnage top-k ne garde que les k tokens les plus probables et tire parmi eux. Cela évite de choisir des tokens très improbables.
+
+Question : Qu'est-ce qu'un point de contrôle ?
+Réponse : Un point de contrôle, ou checkpoint, est une copie sauvegardée des poids d'un modèle, souvent avec sa configuration, à un moment de l'entraînement. Il permet d'arrêter puis de reprendre l'entraînement, ou de faire de l'inférence sans réentraîner.
+
+Question : Qu'est-ce que l'ajustement fin ?
+Réponse : L'ajustement fin, ou fine-tuning, poursuit l'entraînement d'un modèle préentraîné sur un jeu de données plus petit et plus précis. Il adapte le modèle à une tâche comme répondre à des questions.
+
+Question : Qu'est-ce qu'une hallucination ?
+Réponse : Une hallucination est une réponse qui semble sûre d'elle mais qui est fausse ou non fondée. Elle arrive parce qu'un modèle de langage prédit un texte probable, pas des faits vérifiés.
+
+Question: What is an activation function?
+Answer: An activation function is a simple non-linear function applied to the output of a layer. Without it, a stack of layers would behave like a single linear layer and could not learn complex patterns.
+
+Question: What is ReLU?
+Answer: ReLU is an activation function that returns zero for negative inputs and the input itself for positive inputs. It is cheap to compute and works well in many networks.
+
+Question: What is GELU?
+Answer: GELU is a smooth activation function that is similar to ReLU but gently curves near zero. It is commonly used in transformer models such as GPT-2.
+
+Question: What is layer normalization?
+Answer: Layer normalization rescales the values of each token's vector so they have a stable mean and spread. It makes deep networks easier and more stable to train.
+
+Question: What is a residual connection?
+Answer: A residual connection adds the input of a block to the block's output. It lets gradients flow easily through many layers and makes deep networks trainable.
+
+Question: What is a feed-forward layer in a transformer?
+Answer: The feed-forward layer is a small neural network applied to each token separately after the attention step. It gives the model extra capacity to transform each token's representation.
+
+Question: What is multi-head attention?
+Answer: Multi-head attention runs several attention operations in parallel, each with its own learned projections. Different heads can focus on different relationships, and their results are combined.
+
+Question: What is a positional embedding?
+Answer: Attention alone does not know the order of tokens, so the model adds a vector that encodes each token's position to its embedding. This lets the model tell the first word from the last.
+
+Question: What are queries, keys and values?
+Answer: In attention, each token produces a query that describes what it is looking for, a key that describes what it offers, and a value that carries its content. The match between queries and keys decides how much of each value is mixed in.
+
+Question: What is AdamW?
+Answer: AdamW is an optimizer that adapts the step size of each parameter using running averages of its gradients. It also applies weight decay separately from the gradient update.
+
+Question: What is weight decay?
+Answer: Weight decay gently pushes the weights toward smaller values during training. It is a form of regularization that helps reduce overfitting.
+
+Question: What is gradient clipping?
+Answer: Gradient clipping limits the size of the gradient before each update. It prevents rare huge gradients from throwing training off course.
+
+Question: What is underfitting?
+Answer: Underfitting happens when a model is too small or trained too little to learn the data. Both the training loss and the validation loss stay high.
+
+Question: What is a learning rate schedule?
+Answer: A learning rate schedule changes the learning rate during training. A common choice is to start small, rise to a maximum, and then decrease gradually toward the end.
+
+Question: What is warmup?
+Answer: Warmup means starting training with a very small learning rate and increasing it over the first steps. It keeps early training stable while the weights are still random.
+
+Question: What is a hyperparameter?
+Answer: A hyperparameter is a setting chosen by the person instead of learned by the model. Examples are the number of layers, the learning rate, the batch size and the vocabulary size.
+
+Question: What is a random seed?
+Answer: A random seed is a number that fixes the starting point of a random number generator. Using the same seed makes experiments repeatable, which helps when comparing changes.
+
+Question: What is a tensor?
+Answer: A tensor is a multi-dimensional array of numbers and the main data structure in PyTorch. Tensors can be moved to a GPU to run calculations faster.
+
+Question: What is a training loop?
+Answer: A training loop repeats the same steps: take a batch, run the model forward, compute the loss, compute gradients, and update the parameters. It also clears old gradients before each step.
+
+Question: What is PyTorch?
+Answer: PyTorch is an open-source library for working with tensors and building neural networks. It computes gradients automatically, which removes the need to write backpropagation by hand.
+
+Question: Why are GPUs used for training?
+Answer: A GPU can perform many matrix operations in parallel, and neural networks are mostly made of matrix operations. Training that takes hours on a CPU can take minutes on a GPU.
+
+Question: What is perplexity?
+Answer: Perplexity is the exponential of the cross-entropy loss. A lower value means the model is less surprised by the text, and it can be read as roughly how many tokens the model is hesitating between.
+
+Question: What is a base model?
+Answer: A base model has only been trained to predict the next token on a large amount of text. It continues text well, but it does not reliably follow instructions or answer questions.
+
+Question: What is instruction tuning?
+Answer: Instruction tuning, also called supervised fine-tuning, trains a base model on examples of instructions paired with good responses. It turns a text continuer into an assistant.
+
+Question: What is RLHF?
+Answer: RLHF stands for reinforcement learning from human feedback. People rank model answers, and the model is adjusted to produce answers that people prefer.
+
+Question: What is in-context learning?
+Answer: In-context learning is when a model picks up a pattern from examples written in the prompt, without any change to its weights. Showing two worked examples before a question is a simple case.
+
+Question: What is a prompt?
+Answer: A prompt is the text given to a model to start generation. It can contain instructions, examples and a question.
+
+Question: What is a system prompt?
+Answer: A system prompt is text placed at the start of a conversation that sets the assistant's role and rules. The user usually does not see it.
+
+Question: What is an end-of-text token?
+Answer: An end-of-text token is a special token that marks the end of a document or an answer. During generation, producing it is a signal to stop.
+
+Question: What is greedy decoding?
+Answer: Greedy decoding always chooses the single most likely next token. It is deterministic, but it can produce repetitive text.
+
+Question: What is top-p sampling?
+Answer: Top-p sampling keeps the smallest set of tokens whose probabilities add up to p, and samples only from that set. The number of candidates changes with how confident the model is.
+
+Question: What is a KV cache?
+Answer: A KV cache stores the keys and values of tokens that were already processed. During generation it avoids recomputing them at every step, which makes inference much faster.
+
+Question: What is quantization?
+Answer: Quantization stores a model's weights with fewer bits, such as 8 or 4 bits instead of 16 or 32. It reduces memory use and speeds up inference, at the cost of a small loss in quality.
+
+Question: What is LoRA?
+Answer: LoRA is a fine-tuning method that freezes the original weights and trains small added matrices instead. It needs far less memory than updating every parameter.
+
+Question: What is retrieval-augmented generation?
+Answer: Retrieval-augmented generation, or RAG, searches a collection of documents for passages related to the question and adds them to the prompt. The model can then answer using that text instead of relying only on its memory.
+
+Question: What is data deduplication?
+Answer: Data deduplication removes repeated or nearly identical texts from the training data. It reduces memorization and stops the model from over-weighting repeated content.
+
+Question: What is a train, validation and test split?
+Answer: The training set is used to learn, the validation set is used to tune settings and detect overfitting, and the test set is used once at the end to measure final quality. Keeping them separate gives an honest result.
+
+Question: What is data leakage?
+Answer: Data leakage happens when information from the validation or test data ends up in the training data. Results then look better than they really are.
+
+Question: What is a benchmark?
+Answer: A benchmark is a fixed set of tasks or questions used to compare models fairly. Scores on it are useful, but they do not tell the whole story about quality.
+
+Question: What does tokens per second measure?
+Answer: Tokens per second measures how fast a model generates text. It is a common way to describe inference speed.
+
+Question : Qu'est-ce qu'une fonction d'activation ?
+Réponse : Une fonction d'activation est une fonction non linéaire simple appliquée à la sortie d'une couche. Sans elle, un empilement de couches se comporterait comme une seule couche linéaire et ne pourrait pas apprendre de motifs complexes.
+
+Question : Qu'est-ce que ReLU ?
+Réponse : ReLU est une fonction d'activation qui renvoie zéro pour les entrées négatives et l'entrée elle-même pour les entrées positives. Elle est peu coûteuse à calculer et fonctionne bien dans de nombreux réseaux.
+
+Question : Qu'est-ce que GELU ?
+Réponse : GELU est une fonction d'activation lisse, semblable à ReLU, mais qui s'arrondit doucement près de zéro. Elle est courante dans les modèles transformers comme GPT-2.
+
+Question : Qu'est-ce que la normalisation de couche ?
+Réponse : La normalisation de couche remet à l'échelle les valeurs du vecteur de chaque token pour qu'elles aient une moyenne et une dispersion stables. Elle rend les réseaux profonds plus faciles et plus stables à entraîner.
+
+Question : Qu'est-ce qu'une connexion résiduelle ?
+Réponse : Une connexion résiduelle ajoute l'entrée d'un bloc à sa sortie. Elle permet aux gradients de circuler facilement à travers de nombreuses couches et rend les réseaux profonds entraînables.
+
+Question : Qu'est-ce qu'une couche feed-forward dans un transformer ?
+Réponse : La couche feed-forward est un petit réseau de neurones appliqué séparément à chaque token après l'étape d'attention. Elle donne au modèle une capacité supplémentaire pour transformer la représentation de chaque token.
+
+Question : Qu'est-ce que l'attention multi-têtes ?
+Réponse : L'attention multi-têtes exécute plusieurs opérations d'attention en parallèle, chacune avec ses propres projections apprises. Les différentes têtes peuvent se concentrer sur différentes relations, et leurs résultats sont combinés.
+
+Question : Qu'est-ce qu'un embedding de position ?
+Réponse : L'attention seule ne connaît pas l'ordre des tokens, donc le modèle ajoute à chaque embedding un vecteur qui encode la position du token. Cela permet au modèle de distinguer le premier mot du dernier.
+
+Question : Que sont les requêtes, les clés et les valeurs ?
+Réponse : Dans l'attention, chaque token produit une requête qui décrit ce qu'il cherche, une clé qui décrit ce qu'il offre, et une valeur qui porte son contenu. La correspondance entre requêtes et clés décide de la part de chaque valeur qui est mélangée.
+
+Question : Qu'est-ce qu'AdamW ?
+Réponse : AdamW est un optimiseur qui adapte la taille du pas de chaque paramètre à partir de moyennes mobiles de ses gradients. Il applique aussi la décroissance des poids séparément de la mise à jour par le gradient.
+
+Question : Qu'est-ce que la décroissance des poids ?
+Réponse : La décroissance des poids pousse doucement les poids vers de plus petites valeurs pendant l'entraînement. C'est une forme de régularisation qui aide à réduire le surapprentissage.
+
+Question : Qu'est-ce que l'écrêtage du gradient ?
+Réponse : L'écrêtage du gradient limite la taille du gradient avant chaque mise à jour. Il évite que de rares gradients énormes fassent dérailler l'entraînement.
+
+Question : Qu'est-ce que le sous-apprentissage ?
+Réponse : Le sous-apprentissage se produit quand un modèle est trop petit ou trop peu entraîné pour apprendre les données. La perte d'entraînement et la perte de validation restent toutes deux élevées.
+
+Question : Qu'est-ce qu'un calendrier du taux d'apprentissage ?
+Réponse : Un calendrier du taux d'apprentissage change le taux d'apprentissage pendant l'entraînement. Un choix courant est de commencer petit, de monter jusqu'à un maximum, puis de diminuer progressivement vers la fin.
+
+Question : Qu'est-ce que l'échauffement ?
+Réponse : L'échauffement, ou warmup, consiste à commencer l'entraînement avec un très petit taux d'apprentissage et à l'augmenter pendant les premières étapes. Cela garde le début de l'entraînement stable tant que les poids sont encore aléatoires.
+
+Question : Qu'est-ce qu'un hyperparamètre ?
+Réponse : Un hyperparamètre est un réglage choisi par la personne plutôt qu'appris par le modèle. Parmi les exemples, on trouve le nombre de couches, le taux d'apprentissage, la taille de lot et la taille du vocabulaire.
+
+Question : Qu'est-ce qu'une graine aléatoire ?
+Réponse : Une graine aléatoire est un nombre qui fixe le point de départ d'un générateur de nombres aléatoires. Utiliser la même graine rend les expériences reproductibles, ce qui aide à comparer des changements.
+
+Question : Qu'est-ce qu'un tenseur ?
+Réponse : Un tenseur est un tableau de nombres à plusieurs dimensions et la principale structure de données de PyTorch. Les tenseurs peuvent être déplacés sur un GPU pour accélérer les calculs.
+
+Question : Qu'est-ce qu'une boucle d'entraînement ?
+Réponse : Une boucle d'entraînement répète les mêmes étapes : prendre un lot, exécuter le modèle, calculer la perte, calculer les gradients, puis mettre à jour les paramètres. Elle remet aussi à zéro les anciens gradients avant chaque étape.
+
+Question : Qu'est-ce que PyTorch ?
+Réponse : PyTorch est une bibliothèque open source pour manipuler des tenseurs et construire des réseaux de neurones. Elle calcule les gradients automatiquement, ce qui évite d'écrire la rétropropagation à la main.
+
+Question : Pourquoi utilise-t-on des GPU pour l'entraînement ?
+Réponse : Un GPU peut effectuer de nombreuses opérations matricielles en parallèle, et les réseaux de neurones sont surtout faits d'opérations matricielles. Un entraînement qui prend des heures sur un CPU peut prendre quelques minutes sur un GPU.
+
+Question : Qu'est-ce que la perplexité ?
+Réponse : La perplexité est l'exponentielle de la perte d'entropie croisée. Une valeur plus basse signifie que le modèle est moins surpris par le texte, et on peut la lire comme à peu près le nombre de tokens entre lesquels le modèle hésite.
+
+Question : Qu'est-ce qu'un modèle de base ?
+Réponse : Un modèle de base a seulement été entraîné à prédire le token suivant sur une grande quantité de texte. Il continue bien un texte, mais il ne suit pas de façon fiable des instructions et ne répond pas toujours aux questions.
+
+Question : Qu'est-ce que l'ajustement par instructions ?
+Réponse : L'ajustement par instructions, aussi appelé fine-tuning supervisé, entraîne un modèle de base sur des exemples d'instructions associées à de bonnes réponses. Il transforme un modèle qui continue du texte en assistant.
+
+Question : Qu'est-ce que le RLHF ?
+Réponse : RLHF signifie apprentissage par renforcement à partir de la rétroaction humaine. Des personnes classent les réponses du modèle, puis le modèle est ajusté pour produire les réponses qu'elles préfèrent.
+
+Question : Qu'est-ce que l'apprentissage en contexte ?
+Réponse : L'apprentissage en contexte, c'est quand un modèle repère un motif à partir d'exemples écrits dans le prompt, sans aucun changement de ses poids. Montrer deux exemples résolus avant une question en est un cas simple.
+
+Question : Qu'est-ce qu'un prompt ?
+Réponse : Un prompt est le texte donné à un modèle pour démarrer la génération. Il peut contenir des instructions, des exemples et une question.
+
+Question : Qu'est-ce qu'un prompt système ?
+Réponse : Un prompt système est un texte placé au début d'une conversation qui définit le rôle et les règles de l'assistant. L'utilisateur ne le voit généralement pas.
+
+Question : Qu'est-ce qu'un token de fin de texte ?
+Réponse : Un token de fin de texte est un token spécial qui marque la fin d'un document ou d'une réponse. Pendant la génération, le produire est un signal d'arrêt.
+
+Question : Qu'est-ce que le décodage glouton ?
+Réponse : Le décodage glouton choisit toujours le token suivant le plus probable. Il est déterministe, mais il peut produire un texte répétitif.
+
+Question : Qu'est-ce que l'échantillonnage top-p ?
+Réponse : L'échantillonnage top-p garde le plus petit ensemble de tokens dont les probabilités totalisent p, et tire seulement dans cet ensemble. Le nombre de candidats change selon la confiance du modèle.
+
+Question : Qu'est-ce qu'un cache KV ?
+Réponse : Un cache KV stocke les clés et les valeurs des tokens déjà traités. Pendant la génération, il évite de les recalculer à chaque étape, ce qui accélère beaucoup l'inférence.
+
+Question : Qu'est-ce que la quantification ?
+Réponse : La quantification stocke les poids d'un modèle avec moins de bits, par exemple 8 ou 4 bits au lieu de 16 ou 32. Elle réduit l'utilisation de la mémoire et accélère l'inférence, au prix d'une petite perte de qualité.
+
+Question : Qu'est-ce que LoRA ?
+Réponse : LoRA est une méthode d'ajustement fin qui gèle les poids d'origine et entraîne à la place de petites matrices ajoutées. Elle demande beaucoup moins de mémoire que la mise à jour de tous les paramètres.
+
+Question : Qu'est-ce que la génération augmentée par récupération ?
+Réponse : La génération augmentée par récupération, ou RAG, cherche dans une collection de documents des passages liés à la question et les ajoute au prompt. Le modèle peut alors répondre à partir de ce texte au lieu de compter seulement sur sa mémoire.
+
+Question : Qu'est-ce que la déduplication des données ?
+Réponse : La déduplication des données retire les textes répétés ou presque identiques des données d'entraînement. Elle réduit la mémorisation et empêche le modèle de trop accorder d'importance au contenu répété.
+
+Question : Qu'est-ce qu'une séparation entraînement, validation et test ?
+Réponse : L'ensemble d'entraînement sert à apprendre, l'ensemble de validation sert à régler les paramètres et à détecter le surapprentissage, et l'ensemble de test sert une seule fois à la fin pour mesurer la qualité finale. Les garder séparés donne un résultat honnête.
+
+Question : Qu'est-ce que la fuite de données ?
+Réponse : La fuite de données se produit quand de l'information provenant des données de validation ou de test se retrouve dans les données d'entraînement. Les résultats paraissent alors meilleurs qu'ils ne le sont vraiment.
+
+Question : Qu'est-ce qu'un benchmark ?
+Réponse : Un benchmark est un ensemble fixe de tâches ou de questions utilisé pour comparer des modèles de façon équitable. Les scores qu'on y obtient sont utiles, mais ils ne disent pas tout sur la qualité.
+
+Question : Que mesure le nombre de tokens par seconde ?
+Réponse : Le nombre de tokens par seconde mesure la vitesse à laquelle un modèle génère du texte. C'est une façon courante de décrire la vitesse d'inférence.
