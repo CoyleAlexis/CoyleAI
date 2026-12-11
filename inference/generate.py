@@ -10,10 +10,12 @@ HERE = Path(__file__).parent
 
 #Generation settings
 max_new_tokens = 100   #Hard limit on the answer length
-#TODO: temperature (divide the logits by it before softmax)
-#TODO: top_k (keep only the k best scores before softmax)
-#TODO: stop_text (the blank line that ends each Q&A pair in train.txt)
-
+#temperature (divide the logits by it before softmax)
+temperature = 0.8
+#top_k (keep only the k best scores before softmax)
+top_k = 3
+#stop_text (the blank line that ends each Q&A pair in train.txt)
+stop_texts = ["\n\n", "\nAnswer", "\nQuestion"]
 #Check if GPU is available and supported otherwise uses cpu
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
@@ -45,8 +47,10 @@ def generate(prompt):
         #3. Scores (logits) for the next token, only the last position matters
         logits, _ = model(index_cropped)
         logits = logits[:, -1, :]
-        #TODO: temperature (divide the logits here)
-        #TODO: top-k (set every score outside the k best to minus infinity here)
+        logits = logits / temperature
+        values, _ = torch.topk(logits, top_k) #Only need values not positions
+        cutoff = values[:,[-1]] 
+        logits[logits < cutoff] = float('-inf')
 
         #4. Softmax turns scores into probabilities, then we sample one token
         probs = F.softmax(logits, dim=-1)
@@ -55,8 +59,9 @@ def generate(prompt):
         #5. Append the token and repeat
         index = torch.cat((index, index_next), dim=1)
         new_ids.append(index_next.item())
-        #TODO: stop condition (break when the answer is finished)
-
+        text = decode(new_ids)
+        if any(stop in text for stop in stop_texts):
+            break
     #6. Token ids -> text
     return decode(new_ids)
 
