@@ -89,6 +89,10 @@ else:
     with open("merges.json", "w", encoding="utf-8") as f:
         json.dump(list(merges.keys()), f)
 
+    #Also outputs to inference
+    with open("../inference/merges.json", "w", encoding="utf-8") as f:
+        json.dump(list(merges), f)
+
     total_time = time.perf_counter() - start_time
 
     print(f"\nTraining completed in {total_time:.2f} seconds")

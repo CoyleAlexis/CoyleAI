@@ -417,3 +417,753 @@ Réponse : Un benchmark est un ensemble fixe de tâches ou de questions utilisé
 
 Question : Que mesure le nombre de tokens par seconde ?
 Réponse : Le nombre de tokens par seconde mesure la vitesse à laquelle un modèle génère du texte. C'est une façon courante de décrire la vitesse d'inférence.
+
+Question: What does the dot product of two vectors compute?
+Answer: It multiplies the two vectors element by element and adds up the results, which gives a single number. The number is large and positive when the vectors point in a similar direction, near zero when they are perpendicular, and negative when they point in opposite directions.
+
+Question : Que calcule le produit scalaire de deux vecteurs ?
+Réponse : Il multiplie les deux vecteurs élément par élément puis additionne les résultats, ce qui donne un seul nombre. Ce nombre est grand et positif quand les vecteurs pointent dans des directions proches, proche de zéro quand ils sont perpendiculaires, et négatif quand ils vont dans des sens opposés.
+
+Question: Why is matrix multiplication so central to neural networks?
+Answer: A linear layer computes its outputs as a matrix product of the inputs and the weights, which is a large collection of dot products. Doing all of them in one matrix multiplication lets a GPU process a whole batch in parallel.
+
+Question : Pourquoi la multiplication matricielle est-elle si centrale dans les réseaux de neurones ?
+Réponse : Une couche linéaire calcule ses sorties par un produit matriciel entre les entrées et les poids, ce qui revient à un grand nombre de produits scalaires. En les regroupant dans une seule multiplication de matrices, un GPU peut traiter tout un batch en parallèle.
+
+Question: What is a derivative, in the context of training a model?
+Answer: A derivative tells you how much a function's output changes when you nudge one input by a tiny amount, which is the slope of the function at that point. In training, it tells you how much the loss would change if you slightly changed a given weight.
+
+Question : Qu'est-ce qu'une dérivée, dans le contexte de l'entraînement d'un modèle ?
+Réponse : Une dérivée indique de combien la sortie d'une fonction change quand on modifie très légèrement une entrée, c'est-à-dire la pente de la fonction en ce point. À l'entraînement, elle dit de combien la perte varierait si l'on changeait un peu un poids donné.
+
+Question: What is the chain rule and why does backpropagation need it?
+Answer: When functions are composed, the derivative of the whole is the product of the derivatives of each step. A network is a long composition of layers, so backpropagation applies the chain rule layer by layer, from the loss back to each weight.
+
+Question : Qu'est-ce que la règle de dérivation en chaîne et pourquoi la rétropropagation en a-t-elle besoin ?
+Réponse : Quand des fonctions sont composées, la dérivée de l'ensemble est le produit des dérivées de chaque étape. Un réseau est une longue composition de couches : la rétropropagation applique donc cette règle couche par couche, de la perte jusqu'à chaque poids.
+
+Question: What is a gradient?
+Answer: The gradient is the vector of partial derivatives of the loss with respect to every parameter, so it has one entry per parameter. It points in the direction in which the loss increases the fastest.
+
+Question : Qu'est-ce qu'un gradient ?
+Réponse : Le gradient est le vecteur des dérivées partielles de la perte par rapport à chaque paramètre : il contient donc une valeur par paramètre. Il pointe dans la direction où la perte augmente le plus vite.
+
+Question: Why do we subtract the gradient instead of adding it?
+Answer: The gradient points toward higher loss, and we want lower loss. So each update moves the weights the opposite way: weight = weight - learning_rate * gradient.
+
+Question : Pourquoi soustrait-on le gradient au lieu de l'ajouter ?
+Réponse : Le gradient pointe vers une perte plus élevée, alors que l'on cherche à la diminuer. Chaque mise à jour déplace donc les poids dans le sens opposé : poids = poids - taux_d'apprentissage * gradient.
+
+Question: What is mean squared error?
+Answer: Mean squared error is the average of the squared differences between the predictions and the true values. Squaring makes every error positive and punishes large errors much more than small ones.
+
+Question : Qu'est-ce que l'erreur quadratique moyenne ?
+Réponse : L'erreur quadratique moyenne (MSE) est la moyenne des carrés des écarts entre les prédictions et les vraies valeurs. Le carré rend toutes les erreurs positives et pénalise beaucoup plus les grosses erreurs que les petites.
+
+Question: When should I use mean squared error and when cross-entropy?
+Answer: Use mean squared error when the target is a continuous number, such as a price or a temperature. Use cross-entropy when the target is a class, such as a label or the next token, because it compares predicted probabilities with the correct answer.
+
+Question : Quand faut-il utiliser l'erreur quadratique moyenne et quand l'entropie croisée ?
+Réponse : On utilise l'erreur quadratique moyenne quand la cible est un nombre continu, comme un prix ou une température. On utilise l'entropie croisée quand la cible est une classe, comme une étiquette ou le prochain token, car elle compare les probabilités prédites à la bonne réponse.
+
+Question: What is negative log-likelihood?
+Answer: It is the negative logarithm of the probability the model gave to the correct answer. It is small when the model was confident and right, and very large when it gave the correct answer a tiny probability, so minimizing it means making the observed data more likely.
+
+Question : Qu'est-ce que la log-vraisemblance négative ?
+Réponse : C'est l'opposé du logarithme de la probabilité que le modèle a donnée à la bonne réponse. Elle est faible quand le modèle était confiant et avait raison, et très grande quand il a donné une probabilité minuscule à la bonne réponse : la minimiser revient à rendre les données observées plus probables.
+
+Question: What loss value should I expect at the very start of training a classifier?
+Answer: With random weights the model is close to guessing uniformly, so the cross-entropy should be about ln(number of classes). For a vocabulary of 50,000 tokens that is roughly 10.8, and a very different starting value hints at a bug.
+
+Question : Quelle valeur de perte faut-il attendre au tout début de l'entraînement d'un classifieur ?
+Réponse : Avec des poids aléatoires, le modèle devine à peu près au hasard, donc l'entropie croisée devrait valoir environ ln(nombre de classes). Pour un vocabulaire de 50 000 tokens, cela donne environ 10,8, et une valeur de départ très différente laisse penser à un bogue.
+
+Question: Why does nn.CrossEntropyLoss expect logits and not probabilities?
+Answer: In PyTorch, CrossEntropyLoss applies log-softmax internally and then computes the negative log-likelihood, so it wants raw, unnormalized scores. Applying softmax yourself first would normalize twice and give wrong, less stable training.
+
+Question : Pourquoi nn.CrossEntropyLoss attend-elle des logits et non des probabilités ?
+Réponse : Dans PyTorch, CrossEntropyLoss applique elle-même un log-softmax puis calcule la log-vraisemblance négative, elle veut donc des scores bruts non normalisés. Appliquer un softmax avant normaliserait deux fois et rendrait l'entraînement incorrect et moins stable.
+
+Question: Why do implementations subtract the maximum before computing softmax?
+Answer: Subtracting the largest logit from all logits does not change the softmax result, but it keeps the exponentials from overflowing to infinity. It is a standard trick to make softmax numerically stable.
+
+Question : Pourquoi soustrait-on le maximum avant de calculer le softmax ?
+Réponse : Soustraire le plus grand logit à tous les logits ne change pas le résultat du softmax, mais empêche les exponentielles de déborder vers l'infini. C'est une astuce classique pour rendre le softmax numériquement stable.
+
+Question: What is stochastic gradient descent?
+Answer: Instead of computing the gradient over the entire dataset, stochastic gradient descent estimates it from a small random mini-batch and updates the weights after each one. The estimate is noisy, but updates are much cheaper and training usually progresses faster.
+
+Question : Qu'est-ce que la descente de gradient stochastique ?
+Réponse : Au lieu de calculer le gradient sur tout le jeu de données, la descente de gradient stochastique l'estime à partir d'un petit mini-batch tiré au hasard et met à jour les poids après chacun. L'estimation est bruitée, mais les mises à jour coûtent beaucoup moins cher et l'entraînement avance généralement plus vite.
+
+Question: What is momentum in an optimizer?
+Answer: Momentum keeps a running average of past gradients and uses it to move the weights, like a ball that keeps rolling in the same direction. It smooths out noisy gradients and speeds up progress along directions where the gradient is consistent.
+
+Question : Qu'est-ce que le momentum dans un optimiseur ?
+Réponse : Le momentum conserve une moyenne mobile des gradients passés et s'en sert pour déplacer les poids, comme une bille qui continue de rouler dans la même direction. Il lisse les gradients bruités et accélère la progression dans les directions où le gradient est constant.
+
+Question: What is the Adam optimizer?
+Answer: Adam keeps running averages of each parameter's gradient and of its squared gradient, and uses them to give every parameter its own adaptive step size. It usually works well with little tuning, which is why it is a common default.
+
+Question : Qu'est-ce que l'optimiseur Adam ?
+Réponse : Adam conserve des moyennes mobiles du gradient de chaque paramètre et de son carré, et s'en sert pour donner à chaque paramètre son propre pas adaptatif. Il fonctionne généralement bien avec peu de réglages, ce qui en fait un choix par défaut courant.
+
+Question: What do beta1 and beta2 control in Adam?
+Answer: Beta1 sets how quickly the running average of the gradients forgets the past, and beta2 does the same for the running average of the squared gradients. The usual defaults are 0.9 and 0.999, so the second average has a much longer memory.
+
+Question : Que contrôlent beta1 et beta2 dans Adam ?
+Réponse : Beta1 règle la vitesse à laquelle la moyenne mobile des gradients oublie le passé, et beta2 fait de même pour la moyenne mobile des gradients au carré. Les valeurs par défaut habituelles sont 0,9 et 0,999, donc la seconde moyenne a une mémoire bien plus longue.
+
+Question: Is L2 regularization the same as weight decay?
+Answer: With plain SGD they are equivalent up to a rescaling of the coefficient, but with adaptive optimizers like Adam they are not. That is why AdamW applies the weight decay directly to the weights, separately from the gradient-based update.
+
+Question : La régularisation L2 est-elle la même chose que la décroissance des poids ?
+Réponse : Avec une SGD simple, elles sont équivalentes à un changement d'échelle du coefficient près, mais avec des optimiseurs adaptatifs comme Adam elles diffèrent. C'est pourquoi AdamW applique la décroissance directement aux poids, séparément de la mise à jour fondée sur le gradient.
+
+Question: What is cosine learning-rate decay?
+Answer: The learning rate starts at its peak value and then falls following the shape of a half cosine curve down to a small final value. It decreases slowly at first, faster in the middle and slowly again at the end, which helps training settle smoothly.
+
+Question : Qu'est-ce que la décroissance cosinus du taux d'apprentissage ?
+Réponse : Le taux d'apprentissage part de sa valeur maximale puis diminue en suivant une demi-courbe de cosinus jusqu'à une petite valeur finale. Il baisse lentement au début, plus vite au milieu, puis de nouveau lentement à la fin, ce qui aide l'entraînement à se stabiliser en douceur.
+
+Question: Why does a learning rate that is too high make the loss explode?
+Answer: Each step overshoots the minimum and lands higher up the opposite side of the valley, so the next gradient is even larger and the step even bigger. The loss then grows with every update and can end up as inf or NaN.
+
+Question : Pourquoi un taux d'apprentissage trop élevé fait-il exploser la perte ?
+Réponse : Chaque pas dépasse le minimum et atterrit plus haut sur l'autre versant de la vallée, donc le gradient suivant est encore plus grand et le pas encore plus important. La perte augmente alors à chaque mise à jour et peut finir en inf ou en NaN.
+
+Question: What happens if the learning rate is too low?
+Answer: Training still moves in the right direction, but so slowly that the loss barely decreases and you waste a lot of compute. The model can also stall on flat regions of the loss surface.
+
+Question : Que se passe-t-il si le taux d'apprentissage est trop faible ?
+Réponse : L'entraînement va dans la bonne direction, mais si lentement que la perte diminue à peine et que l'on gaspille beaucoup de calcul. Le modèle peut aussi rester bloqué sur des zones plates de la surface de perte.
+
+Question: Why can't we initialize all weights to zero?
+Answer: If all weights in a layer start equal, every neuron computes the same output and receives the same gradient, so they stay identical forever. Random initialization breaks this symmetry so that neurons can learn different features, while biases can safely start at zero.
+
+Question : Pourquoi ne peut-on pas initialiser tous les poids à zéro ?
+Réponse : Si tous les poids d'une couche démarrent égaux, chaque neurone calcule la même sortie et reçoit le même gradient, donc ils restent identiques pour toujours. L'initialisation aléatoire brise cette symétrie pour que les neurones apprennent des caractéristiques différentes, alors que les biais peuvent sans problème commencer à zéro.
+
+Question: Why does the scale of the initial weights matter?
+Answer: If the initial weights are too large, activations and gradients grow from layer to layer, and if they are too small they shrink toward zero. Good initialization keeps their size roughly constant through the network so training can start smoothly.
+
+Question : Pourquoi l'échelle des poids initiaux est-elle importante ?
+Réponse : Si les poids initiaux sont trop grands, les activations et les gradients grossissent de couche en couche, et s'ils sont trop petits ils tendent vers zéro. Une bonne initialisation garde leur taille à peu près constante dans tout le réseau, ce qui permet à l'entraînement de bien démarrer.
+
+Question: What is Xavier (Glorot) initialization?
+Answer: It draws weights with a variance of about 2 / (fan_in + fan_out), where those are the number of inputs and outputs of the layer. It was designed to keep signal sizes steady in layers using tanh or sigmoid-like activations.
+
+Question : Qu'est-ce que l'initialisation de Xavier (Glorot) ?
+Réponse : Elle tire les poids avec une variance d'environ 2 / (fan_in + fan_out), où ces valeurs sont le nombre d'entrées et de sorties de la couche. Elle a été conçue pour garder des signaux de taille stable dans les couches utilisant des activations de type tanh ou sigmoïde.
+
+Question: What is He (Kaiming) initialization?
+Answer: It draws weights with a variance of about 2 / fan_in, which accounts for ReLU setting roughly half of the activations to zero. It was proposed for networks with rectifier activations and helps very deep ReLU networks train from scratch.
+
+Question : Qu'est-ce que l'initialisation de He (Kaiming) ?
+Réponse : Elle tire les poids avec une variance d'environ 2 / fan_in, ce qui tient compte du fait que ReLU met à zéro environ la moitié des activations. Elle a été proposée pour les réseaux à activations de type redresseur et aide les réseaux ReLU très profonds à s'entraîner depuis zéro.
+
+Question: What is batch normalization?
+Answer: Batch normalization rescales each feature to zero mean and unit variance using the statistics of the current mini-batch, then applies a learnable scale and shift. It usually makes training more stable and allows higher learning rates.
+
+Question : Qu'est-ce que la normalisation par batch ?
+Réponse : La normalisation par batch ramène chaque caractéristique à une moyenne nulle et une variance unitaire en utilisant les statistiques du mini-batch courant, puis applique un facteur d'échelle et un décalage appris. Elle rend généralement l'entraînement plus stable et permet des taux d'apprentissage plus élevés.
+
+Question: What is the difference between batch norm and layer norm?
+Answer: Batch norm computes its statistics across the examples in a batch for each feature, while layer norm computes them across the features of a single example. Layer norm therefore does not depend on batch size, which is one reason transformers use it.
+
+Question : Quelle est la différence entre la normalisation par batch et la normalisation de couche ?
+Réponse : La normalisation par batch calcule ses statistiques sur les exemples du batch pour chaque caractéristique, tandis que la normalisation de couche les calcule sur les caractéristiques d'un seul exemple. Cette dernière ne dépend donc pas de la taille du batch, ce qui est l'une des raisons de son usage dans les transformers.
+
+Question: How does batch norm behave differently in training and evaluation?
+Answer: During training it normalizes with the statistics of the current batch and updates running averages of the mean and variance. In evaluation mode it uses those stored running averages, so a single example gives a stable output.
+
+Question : En quoi la normalisation par batch se comporte-t-elle différemment à l'entraînement et à l'évaluation ?
+Réponse : À l'entraînement, elle normalise avec les statistiques du batch courant et met à jour des moyennes mobiles de la moyenne et de la variance. En mode évaluation, elle utilise ces moyennes mobiles stockées, de sorte qu'un seul exemple donne une sortie stable.
+
+Question: What is the difference between L1 and L2 regularization?
+Answer: L1 adds the sum of the absolute values of the weights to the loss and tends to push many weights to exactly zero. L2 adds the sum of their squares and shrinks all weights smoothly without usually making them exactly zero.
+
+Question : Quelle est la différence entre la régularisation L1 et la régularisation L2 ?
+Réponse : La régularisation L1 ajoute à la perte la somme des valeurs absolues des poids et tend à ramener beaucoup de poids exactement à zéro. La régularisation L2 ajoute la somme de leurs carrés et réduit tous les poids en douceur, sans généralement les annuler complètement.
+
+Question: What is early stopping?
+Answer: You track the validation loss during training and stop when it has not improved for a set number of epochs, called the patience. You then keep the checkpoint with the best validation loss, which limits overfitting.
+
+Question : Qu'est-ce que l'arrêt précoce ?
+Réponse : On suit la perte de validation pendant l'entraînement et on s'arrête quand elle ne s'est pas améliorée depuis un certain nombre d'époques, appelé la patience. On conserve ensuite le point de contrôle ayant la meilleure perte de validation, ce qui limite le surapprentissage.
+
+Question: What is data augmentation?
+Answer: It means creating modified versions of training examples, such as flipped or cropped images, while keeping the same label. The model sees more variety, which reduces overfitting, but the changes must not alter the true meaning of the example.
+
+Question : Qu'est-ce que l'augmentation de données ?
+Réponse : Elle consiste à créer des versions modifiées des exemples d'entraînement, comme des images retournées ou recadrées, en gardant la même étiquette. Le modèle voit plus de variété, ce qui réduit le surapprentissage, mais les modifications ne doivent pas changer le vrai sens de l'exemple.
+
+Question: Why is dropout turned off when evaluating a model?
+Answer: In training mode PyTorch randomly zeroes activations with probability p and scales the survivors by 1/(1-p). In evaluation mode dropout does nothing, so predictions are deterministic and use all of the network.
+
+Question : Pourquoi le dropout est-il désactivé lors de l'évaluation d'un modèle ?
+Réponse : En mode entraînement, PyTorch met aléatoirement des activations à zéro avec une probabilité p et multiplie les survivantes par 1/(1-p). En mode évaluation, le dropout ne fait rien : les prédictions sont déterministes et utilisent tout le réseau.
+
+Question: Why can accuracy be misleading?
+Answer: If 95 percent of examples belong to one class, a model that always predicts that class scores 95 percent accuracy while detecting nothing useful. On imbalanced data you should also look at precision, recall and F1.
+
+Question : Pourquoi l'exactitude peut-elle être trompeuse ?
+Réponse : Si 95 pour cent des exemples appartiennent à une même classe, un modèle qui prédit toujours cette classe obtient 95 pour cent d'exactitude sans rien détecter d'utile. Sur des données déséquilibrées, il faut aussi regarder la précision, le rappel et le score F1.
+
+Question: What is precision?
+Answer: Precision is the share of the examples predicted as positive that really are positive: true positives divided by true positives plus false positives. It answers the question: when the model says yes, how often is it right?
+
+Question : Qu'est-ce que la précision ?
+Réponse : La précision est la proportion d'exemples prédits positifs qui le sont réellement : vrais positifs divisés par vrais positifs plus faux positifs. Elle répond à la question : quand le modèle dit oui, a-t-il souvent raison ?
+
+Question: What is recall?
+Answer: Recall is the share of the truly positive examples that the model managed to find: true positives divided by true positives plus false negatives. It answers the question: of everything that should have been caught, how much was caught?
+
+Question : Qu'est-ce que le rappel ?
+Réponse : Le rappel est la proportion d'exemples réellement positifs que le modèle a réussi à trouver : vrais positifs divisés par vrais positifs plus faux négatifs. Il répond à la question : parmi tout ce qu'il fallait détecter, quelle part a été détectée ?
+
+Question: What is the F1 score?
+Answer: F1 is the harmonic mean of precision and recall, equal to 2TP / (2TP + FP + FN). It is high only when both precision and recall are high, so it cannot be inflated by doing well on just one of them.
+
+Question : Qu'est-ce que le score F1 ?
+Réponse : Le score F1 est la moyenne harmonique de la précision et du rappel, égale à 2VP / (2VP + FP + FN). Il n'est élevé que si la précision et le rappel le sont tous les deux, donc on ne peut pas le gonfler en réussissant seulement l'un des deux.
+
+Question: What is a confusion matrix?
+Answer: It is a table that counts, for each class, how many examples of that true class were predicted as each class, with true labels along one axis and predictions along the other. The diagonal holds the correct predictions, and the off-diagonal cells show which classes get mixed up.
+
+Question : Qu'est-ce qu'une matrice de confusion ?
+Réponse : C'est un tableau qui compte, pour chaque classe réelle, combien d'exemples ont été prédits dans chaque classe, avec les vraies étiquettes sur un axe et les prédictions sur l'autre. La diagonale contient les prédictions correctes, et les autres cases montrent quelles classes sont confondues.
+
+Question: Why should I split data by topic or source instead of randomly?
+Answer: If near-duplicate or closely related examples, such as chunks of the same document, land in both training and validation sets, the validation score looks better than real-world performance. Splitting by group, such as topic, document or source, keeps related examples on one side only.
+
+Question : Pourquoi faut-il séparer les données par sujet ou par source plutôt qu'au hasard ?
+Réponse : Si des exemples quasi identiques ou très proches, comme des morceaux d'un même document, se retrouvent à la fois dans l'entraînement et la validation, le score de validation paraît meilleur que les performances réelles. Séparer par groupe, comme le sujet, le document ou la source, garde les exemples liés d'un seul côté.
+
+Question: Why should training data be shuffled?
+Answer: If the data is ordered, for example by class or by date, consecutive batches are not representative and the gradient pulls the model in a biased direction at each step. Reshuffling each epoch keeps batches varied, which is what DataLoader(shuffle=True) does.
+
+Question : Pourquoi faut-il mélanger les données d'entraînement ?
+Réponse : Si les données sont ordonnées, par exemple par classe ou par date, les batchs successifs ne sont pas représentatifs et le gradient tire le modèle dans une direction biaisée à chaque pas. Les remélanger à chaque époque garde des batchs variés, ce que fait DataLoader(shuffle=True).
+
+Question: What does data cleaning involve before training?
+Answer: It means removing or fixing corrupted, empty, mislabeled and duplicate examples, and making formats consistent, for example the text encoding. Errors in the data are learned by the model, so cleaning often improves results more than tweaking the architecture.
+
+Question : En quoi consiste le nettoyage des données avant l'entraînement ?
+Réponse : Il s'agit de supprimer ou de corriger les exemples corrompus, vides, mal étiquetés ou en double, et d'uniformiser les formats, par exemple l'encodage du texte. Le modèle apprend aussi les erreurs des données, donc le nettoyage améliore souvent plus les résultats que de modifier l'architecture.
+
+Question: Why should the test set be used only once, at the end?
+Answer: If you adjust the model after looking at test results, information about the test set leaks into your choices and the set becomes a second validation set. Its score is then too optimistic, so tune on validation data and keep the test set for the final measurement.
+
+Question : Pourquoi l'ensemble de test ne doit-il être utilisé qu'une seule fois, à la fin ?
+Réponse : Si vous ajustez le modèle après avoir vu les résultats sur le test, de l'information sur cet ensemble s'infiltre dans vos choix et il devient un second ensemble de validation. Son score est alors trop optimiste : on règle donc le modèle sur la validation et on garde le test pour la mesure finale.
+
+Question: What is k-fold cross-validation?
+Answer: The data is split into k folds, and the model is trained k times, each time using a different fold for validation and the rest for training. Averaging the k scores gives a more reliable estimate when data is limited.
+
+Question : Qu'est-ce que la validation croisée à k blocs ?
+Réponse : Les données sont découpées en k blocs, et le modèle est entraîné k fois, en utilisant à chaque fois un bloc différent pour la validation et les autres pour l'entraînement. La moyenne des k scores donne une estimation plus fiable quand les données sont limitées.
+
+Question: How can I handle imbalanced classes?
+Answer: You can give rarer classes a larger weight in the loss, for example with the weight argument of CrossEntropyLoss, or resample the data so the classes are more balanced. Judge the result with precision, recall and F1 instead of accuracy alone.
+
+Question : Comment gérer des classes déséquilibrées ?
+Réponse : On peut donner un poids plus grand aux classes rares dans la perte, par exemple avec l'argument weight de CrossEntropyLoss, ou rééchantillonner les données pour mieux équilibrer les classes. Il faut juger le résultat avec la précision, le rappel et le F1 plutôt qu'avec la seule exactitude.
+
+Question: What does requires_grad do in PyTorch?
+Answer: A tensor with requires_grad=True makes PyTorch record the operations applied to it, so autograd can compute gradients later. Calling backward() on a scalar loss then fills the .grad attribute of every such tensor, and nn.Parameter sets this flag for you.
+
+Question : À quoi sert requires_grad dans PyTorch ?
+Réponse : Un tenseur avec requires_grad=True fait enregistrer par PyTorch les opérations qui lui sont appliquées, afin que autograd puisse calculer les gradients ensuite. Appeler backward() sur une perte scalaire remplit alors l'attribut .grad de chacun de ces tenseurs, et nn.Parameter active cet indicateur pour vous.
+
+Question: Why do I need optimizer.zero_grad() in a training loop?
+Answer: backward() adds new gradients to whatever is already stored in .grad, so without clearing them the gradients of previous batches pile up. Calling zero_grad() each iteration, before backward(), gives you the gradient of the current batch only.
+
+Question : Pourquoi faut-il appeler optimizer.zero_grad() dans une boucle d'entraînement ?
+Réponse : backward() ajoute les nouveaux gradients à ce qui est déjà stocké dans .grad : sans remise à zéro, les gradients des batchs précédents s'accumulent. Appeler zero_grad() à chaque itération, avant backward(), donne uniquement le gradient du batch courant.
+
+Question: What is nn.Module in PyTorch?
+Answer: It is the base class for models and layers. You create layers in __init__, describe the computation in forward(), and PyTorch tracks all the parameters automatically so that model.parameters() can hand them to an optimizer.
+
+Question : Qu'est-ce que nn.Module dans PyTorch ?
+Réponse : C'est la classe de base des modèles et des couches. On crée les couches dans __init__, on décrit le calcul dans forward(), et PyTorch suit automatiquement tous les paramètres, si bien que model.parameters() peut les fournir à un optimiseur.
+
+Question: What do Dataset and DataLoader do in PyTorch?
+Answer: A Dataset defines how to get the number of examples (__len__) and one example by index (__getitem__). A DataLoader wraps it to produce batches, optionally shuffling and loading data in parallel with several worker processes.
+
+Question : À quoi servent Dataset et DataLoader dans PyTorch ?
+Réponse : Un Dataset définit comment obtenir le nombre d'exemples (__len__) et un exemple à partir de son indice (__getitem__). Un DataLoader l'enveloppe pour produire des batchs, avec en option un mélange des données et un chargement en parallèle par plusieurs processus.
+
+Question: What is the difference between model.train() and model.eval()?
+Answer: They switch layers whose behavior depends on the mode: in train mode dropout is active and batch norm uses batch statistics, while in eval mode dropout is off and batch norm uses its running averages. Call model.eval() for validation and inference, and model.train() again before resuming training.
+
+Question : Quelle est la différence entre model.train() et model.eval() ?
+Réponse : Elles font basculer les couches dont le comportement dépend du mode : en mode train, le dropout est actif et la normalisation par batch utilise les statistiques du batch, alors qu'en mode eval le dropout est coupé et la normalisation utilise ses moyennes mobiles. On appelle model.eval() pour la validation et l'inférence, puis model.train() avant de reprendre l'entraînement.
+
+Question: What does torch.no_grad() do?
+Answer: It is a context manager that turns off gradient tracking inside its block, so no computation graph is built. This saves memory and time during validation and inference, when you never call backward().
+
+Question : Que fait torch.no_grad() ?
+Réponse : C'est un gestionnaire de contexte qui désactive le suivi des gradients dans son bloc, de sorte qu'aucun graphe de calcul n'est construit. Cela économise de la mémoire et du temps pendant la validation et l'inférence, quand on n'appelle jamais backward().
+
+Question: Is model.eval() the same as torch.no_grad()?
+Answer: No. model.eval() changes how certain layers such as dropout and batch norm behave, while torch.no_grad() only stops gradient tracking. For validation you normally use both together.
+
+Question : model.eval() est-il équivalent à torch.no_grad() ?
+Réponse : Non. model.eval() change le comportement de certaines couches comme le dropout et la normalisation par batch, alors que torch.no_grad() arrête seulement le suivi des gradients. Pour la validation, on utilise normalement les deux ensemble.
+
+Question: How do I save and load a PyTorch model?
+Answer: The recommended way is to save the state_dict, which maps parameter names to tensors, with torch.save(model.state_dict(), path). To load it, build the same model class, call load_state_dict(torch.load(path)), and then call model.eval() for inference.
+
+Question : Comment sauvegarder et charger un modèle PyTorch ?
+Réponse : La méthode recommandée est de sauvegarder le state_dict, qui associe les noms de paramètres à des tenseurs, avec torch.save(model.state_dict(), chemin). Pour le charger, on construit la même classe de modèle, on appelle load_state_dict(torch.load(chemin)), puis model.eval() pour l'inférence.
+
+Question: Why is saving only the state_dict better than saving the whole model?
+Answer: Saving the whole model uses pickle, which stores a reference to where your class is defined, so loading breaks if you rename or move the code. The state_dict contains only the numbers, so it is more flexible and robust.
+
+Question : Pourquoi vaut-il mieux sauvegarder seulement le state_dict plutôt que le modèle entier ?
+Réponse : Sauvegarder le modèle entier passe par pickle, qui garde une référence à l'endroit où votre classe est définie, donc le chargement échoue si vous renommez ou déplacez le code. Le state_dict ne contient que les valeurs numériques, ce qui le rend plus flexible et plus robuste.
+
+Question: Why do I get a device mismatch error in PyTorch?
+Answer: The model and its input tensors must be on the same device, so you need to move both, for example with model.to(device) and x.to(device). When loading a checkpoint saved on a GPU onto a CPU-only machine, pass map_location to torch.load.
+
+Question : Pourquoi ai-je une erreur de périphériques incompatibles dans PyTorch ?
+Réponse : Le modèle et ses tenseurs d'entrée doivent se trouver sur le même périphérique, il faut donc déplacer les deux, par exemple avec model.to(device) et x.to(device). Pour charger sur une machine sans GPU un point de contrôle sauvegardé sur GPU, il faut passer map_location à torch.load.
+
+Question: What are vanishing gradients?
+Answer: Backpropagation multiplies many factors together, and when they are mostly smaller than 1 the gradient shrinks exponentially toward the early layers. Those layers then learn extremely slowly, which ReLU, residual connections, normalization and good initialization help prevent.
+
+Question : Qu'est-ce que la disparition des gradients ?
+Réponse : La rétropropagation multiplie de nombreux facteurs, et quand ils sont pour la plupart inférieurs à 1, le gradient diminue de façon exponentielle vers les premières couches. Celles-ci apprennent alors extrêmement lentement, ce que ReLU, les connexions résiduelles, la normalisation et une bonne initialisation aident à éviter.
+
+Question: What are exploding gradients?
+Answer: When the factors multiplied during backpropagation are mostly larger than 1, the gradient grows exponentially, producing huge updates and sudden loss spikes or NaN values. Gradient clipping, a lower learning rate and normalization are common remedies.
+
+Question : Qu'est-ce que l'explosion des gradients ?
+Réponse : Quand les facteurs multipliés pendant la rétropropagation sont pour la plupart supérieurs à 1, le gradient croît de façon exponentielle, ce qui produit des mises à jour énormes, des pics de perte soudains ou des valeurs NaN. L'écrêtage du gradient, un taux d'apprentissage plus faible et la normalisation sont des remèdes courants.
+
+Question: What are common causes of a NaN loss?
+Answer: Typical causes are a learning rate that is too high, taking the log of zero or dividing by zero, NaN or infinite values in the input data, and overflow in exp(). Check the data first, then lower the learning rate and consider gradient clipping.
+
+Question : Quelles sont les causes courantes d'une perte NaN ?
+Réponse : Les causes typiques sont un taux d'apprentissage trop élevé, un logarithme de zéro ou une division par zéro, des valeurs NaN ou infinies dans les données d'entrée, et un débordement dans exp(). Vérifiez d'abord les données, puis baissez le taux d'apprentissage et envisagez l'écrêtage du gradient.
+
+Question: How do I recognize overfitting from the loss curves?
+Answer: The training loss keeps going down while the validation loss stops improving and then starts to rise, so the gap between the two grows. The best model is usually the one saved around the point where validation loss was lowest.
+
+Question : Comment reconnaître le surapprentissage sur les courbes de perte ?
+Réponse : La perte d'entraînement continue de baisser alors que la perte de validation cesse de s'améliorer puis se met à remonter, si bien que l'écart entre les deux grandit. Le meilleur modèle est généralement celui sauvegardé vers le moment où la perte de validation était la plus basse.
+
+Question: My training loss is not going down. What should I check?
+Answer: First test whether the model can overfit a tiny batch of a few examples, because if it cannot there is a bug. Then check that zero_grad(), backward() and step() are all called, that the labels match the inputs, and that the learning rate is reasonable.
+
+Question : Ma perte d'entraînement ne diminue pas. Que dois-je vérifier ?
+Réponse : Testez d'abord si le modèle peut surapprendre un tout petit batch de quelques exemples, car sinon il y a un bogue. Vérifiez ensuite que zero_grad(), backward() et step() sont bien appelées, que les étiquettes correspondent aux entrées et que le taux d'apprentissage est raisonnable.
+
+Question: What is a multilayer perceptron?
+Answer: A multilayer perceptron (MLP) is a stack of fully connected linear layers with nonlinear activation functions between them. Each neuron receives all the outputs of the previous layer, and data flows only forward from input to output.
+
+Question : Qu'est-ce qu'un perceptron multicouche ?
+Réponse : Un perceptron multicouche (MLP) est un empilement de couches linéaires entièrement connectées, séparées par des fonctions d'activation non linéaires. Chaque neurone reçoit toutes les sorties de la couche précédente, et les données circulent uniquement vers l'avant, de l'entrée vers la sortie.
+
+Question: Why do neural networks need nonlinear activation functions?
+Answer: Stacking linear layers without anything between them is mathematically just one linear layer, no matter how deep. A nonlinearity between layers lets the network represent more complex, curved relationships.
+
+Question : Pourquoi les réseaux de neurones ont-ils besoin de fonctions d'activation non linéaires ?
+Réponse : Empiler des couches linéaires sans rien entre elles équivaut mathématiquement à une seule couche linéaire, quelle que soit la profondeur. Une non-linéarité entre les couches permet au réseau de représenter des relations plus complexes et non linéaires.
+
+Question: What does nn.Embedding do?
+Answer: It stores a learnable matrix with one row per vocabulary entry, and given integer ids it simply returns the matching rows. The rows are ordinary parameters, so they are updated by backpropagation like any other weights.
+
+Question : Que fait nn.Embedding ?
+Réponse : Elle stocke une matrice apprenable avec une ligne par entrée du vocabulaire et, à partir d'identifiants entiers, renvoie simplement les lignes correspondantes. Ces lignes sont des paramètres ordinaires, mis à jour par rétropropagation comme n'importe quels autres poids.
+
+Question: What is the sigmoid function used for?
+Answer: Sigmoid squashes any number into the range between 0 and 1, so it is used to output a probability for a yes/no decision. For very large or very small inputs its slope is close to zero, which can cause vanishing gradients in deep networks.
+
+Question : À quoi sert la fonction sigmoïde ?
+Réponse : La sigmoïde écrase n'importe quel nombre dans l'intervalle entre 0 et 1, ce qui permet de produire une probabilité pour une décision oui/non. Pour des entrées très grandes ou très petites, sa pente est presque nulle, ce qui peut provoquer une disparition des gradients dans les réseaux profonds.
+
+Question: What is the dying ReLU problem?
+Answer: If a ReLU neuron's input is negative for every example, its output and its gradient are both zero, so its weights stop being updated. The neuron then stays inactive, which can happen with a learning rate that is too high.
+
+Question : Qu'est-ce que le problème des ReLU mortes ?
+Réponse : Si l'entrée d'un neurone ReLU est négative pour tous les exemples, sa sortie et son gradient sont tous deux nuls, donc ses poids cessent d'être mis à jour. Le neurone reste alors inactif, ce qui peut arriver avec un taux d'apprentissage trop élevé.
+
+Question: What is gradient accumulation?
+Answer: You run several small batches, calling backward() each time without zeroing the gradients, and call optimizer.step() only once afterwards. This mimics a larger batch when memory is limited, as long as you divide each loss by the number of accumulated steps to keep the average.
+
+Question : Qu'est-ce que l'accumulation de gradients ?
+Réponse : On traite plusieurs petits batchs en appelant backward() à chaque fois sans remettre les gradients à zéro, puis on n'appelle optimizer.step() qu'une seule fois à la fin. Cela imite un batch plus grand quand la mémoire est limitée, à condition de diviser chaque perte par le nombre de pas accumulés pour conserver la moyenne.
+
+Question: How does batch size affect training?
+Answer: Larger batches give a less noisy gradient estimate and use the hardware efficiently, but need more memory and often a retuned learning rate. Smaller batches give noisier updates, which can sometimes act as a mild regularizer.
+
+Question : Comment la taille du batch influence-t-elle l'entraînement ?
+Réponse : Les gros batchs donnent une estimation du gradient moins bruitée et exploitent bien le matériel, mais demandent plus de mémoire et souvent un nouveau réglage du taux d'apprentissage. Les petits batchs produisent des mises à jour plus bruitées, ce qui peut parfois agir comme une légère régularisation.
+
+Question: What is broadcasting in PyTorch?
+Answer: Broadcasting lets operations work on tensors of different shapes by virtually stretching size-1 dimensions. Shapes are compared from the last dimension backward, and each pair must be equal, or one of them must be 1 or missing.
+
+Question : Qu'est-ce que le broadcasting dans PyTorch ?
+Réponse : Le broadcasting permet d'effectuer des opérations sur des tenseurs de formes différentes en étirant virtuellement les dimensions de taille 1. Les formes sont comparées à partir de la dernière dimension, et chaque paire doit être égale, ou l'une des deux doit valoir 1 ou être absente.
+
+Question: Why does attention divide the scores by the square root of d_k?
+Answer: If the query and key components have variance 1, their dot product has variance d_k, so for large d_k the scores become big and push the softmax into regions where gradients are tiny. Dividing by sqrt(d_k) keeps the scores at a stable scale so training works well.
+
+Question : Pourquoi l'attention divise-t-elle les scores par la racine carrée de d_k ?
+Réponse : Si les composantes des requêtes et des clés ont une variance de 1, leur produit scalaire a une variance de d_k : quand d_k est grand, les scores deviennent énormes et le softmax tombe dans des zones où les gradients sont presque nuls. La division par sqrt(d_k) garde les scores à une échelle stable et permet un entraînement correct.
+
+Question: What is the difference between self-attention and cross-attention?
+Answer: In self-attention, the queries, keys and values all come from the same sequence, so each token looks at the other tokens of that sequence. In cross-attention, the queries come from one sequence (for example the decoder) and the keys and values come from another (for example the encoder output).
+
+Question : Quelle est la différence entre l'auto-attention et l'attention croisée ?
+Réponse : Dans l'auto-attention, les requêtes, les clés et les valeurs viennent de la même séquence, donc chaque token regarde les autres tokens de cette séquence. Dans l'attention croisée, les requêtes viennent d'une séquence (par exemple le décodeur) et les clés et valeurs d'une autre (par exemple la sortie de l'encodeur).
+
+Question: Why does the cost of attention grow quadratically with sequence length?
+Answer: Every token computes a score against every other token, so the score matrix has n by n entries for a sequence of n tokens. Doubling the context length therefore roughly quadruples the compute and the memory needed for that matrix, unless a method like FlashAttention avoids storing it.
+
+Question : Pourquoi le coût de l'attention croît-il de façon quadratique avec la longueur de la séquence ?
+Réponse : Chaque token calcule un score avec chaque autre token, donc la matrice de scores contient n fois n valeurs pour une séquence de n tokens. Doubler la longueur du contexte multiplie donc à peu près par quatre le calcul et la mémoire de cette matrice, sauf si une méthode comme FlashAttention évite de la stocker.
+
+Question: What is sinusoidal positional encoding?
+Answer: It is a fixed, non-learned vector added to each token embedding, where each dimension is a sine or cosine of the position at a different frequency. The original transformer paper used it so the model could easily learn relative positions, and it found learned position embeddings gave almost the same results.
+
+Question : Qu'est-ce que l'encodage positionnel sinusoïdal ?
+Réponse : C'est un vecteur fixe, non appris, ajouté à l'embedding de chaque token, où chaque dimension est un sinus ou un cosinus de la position à une fréquence différente. L'article original du transformer l'a utilisé pour que le modèle apprenne facilement les positions relatives, et il a constaté que des embeddings de position appris donnaient presque les mêmes résultats.
+
+Question: What is RoPE (rotary position embedding)?
+Answer: RoPE encodes position by rotating the query and key vectors by an angle that depends on each token's position. As a result, the attention score between two tokens depends on their relative distance, and many modern open models such as Llama use it.
+
+Question : Qu'est-ce que le RoPE (embedding de position rotatif) ?
+Réponse : Le RoPE encode la position en faisant tourner les vecteurs de requête et de clé d'un angle qui dépend de la position de chaque token. Le score d'attention entre deux tokens dépend alors de leur distance relative, et de nombreux modèles ouverts modernes, comme Llama, l'utilisent.
+
+Question: Why do learned position embeddings limit the context length?
+Answer: A learned position embedding is a table with one row per position, so the model only has trained vectors for positions up to the table size. Going beyond it needs extra tricks or more training, whereas schemes like RoPE or sinusoidal encodings can at least be computed for any position.
+
+Question : Pourquoi les embeddings de position appris limitent-ils la longueur du contexte ?
+Réponse : Un embedding de position appris est une table avec une ligne par position, donc le modèle n'a de vecteurs entraînés que jusqu'à la taille de la table. Dépasser cette taille demande des astuces ou un entraînement supplémentaire, alors que le RoPE ou l'encodage sinusoïdal peuvent au moins être calculés pour n'importe quelle position.
+
+Question: What is the difference between decoder-only and encoder-decoder transformers?
+Answer: An encoder-decoder model reads the whole input with an encoder, then a decoder generates the output while using cross-attention to look at the encoder's result, as in the original translation transformer or T5. A decoder-only model uses a single causal stack that treats the prompt and the output as one sequence, which is the design behind GPT-style chat models.
+
+Question : Quelle est la différence entre un transformer décodeur seul et un transformer encodeur-décodeur ?
+Réponse : Un modèle encodeur-décodeur lit toute l'entrée avec un encodeur, puis un décodeur génère la sortie en consultant le résultat de l'encodeur par attention croisée, comme dans le transformer de traduction d'origine ou T5. Un modèle décodeur seul utilise une seule pile causale qui traite le prompt et la sortie comme une seule séquence, ce qui est la conception des modèles de chat de type GPT.
+
+Question: What is the main difference between GPT and BERT?
+Answer: GPT is a decoder-only model trained to predict the next token from the left context, so it is built to generate text. BERT is an encoder-only model that sees context on both sides of each token, so it produces rich representations for tasks like classification or search but does not generate text naturally.
+
+Question : Quelle est la principale différence entre GPT et BERT ?
+Réponse : GPT est un modèle à décodeur seul entraîné à prédire le token suivant à partir du contexte de gauche, donc il est conçu pour générer du texte. BERT est un modèle à encodeur seul qui voit le contexte des deux côtés de chaque token, ce qui donne de bonnes représentations pour la classification ou la recherche, mais il ne génère pas de texte naturellement.
+
+Question: What is masked language modeling?
+Answer: It is the pretraining task used by BERT, where some tokens in the input are hidden and the model must predict them using the words on both sides. It differs from next-token prediction because the model can look in both directions.
+
+Question : Qu'est-ce que la modélisation de langage masqué ?
+Réponse : C'est la tâche de préentraînement utilisée par BERT : certains tokens de l'entrée sont cachés et le modèle doit les deviner en s'appuyant sur les mots des deux côtés. Elle diffère de la prédiction du token suivant, car le modèle peut regarder dans les deux directions.
+
+Question: What are the trade-offs of character-level tokenization?
+Answer: A character-level vocabulary is tiny and can write any word, so there are no unknown tokens and the embedding table is small. The cost is much longer sequences and tokens that carry little meaning each, so the model needs more compute to cover the same text.
+
+Question : Quels sont les compromis de la tokenisation au niveau des caractères ?
+Réponse : Un vocabulaire de caractères est minuscule et peut écrire n'importe quel mot, donc il n'y a pas de tokens inconnus et la table d'embeddings est petite. En contrepartie, les séquences deviennent beaucoup plus longues et chaque token porte peu de sens, ce qui demande plus de calcul pour couvrir le même texte.
+
+Question: Why is word-level tokenization a problem for unseen words?
+Answer: A word-level vocabulary has one entry per word form, so it grows very large and any word not seen in training has to be replaced by an unknown token. Subword methods avoid this by splitting rare or new words into smaller known pieces.
+
+Question : Pourquoi la tokenisation au niveau des mots pose-t-elle problème pour les mots inconnus ?
+Réponse : Un vocabulaire de mots contient une entrée par forme de mot, donc il devient très grand, et tout mot absent de l'entraînement doit être remplacé par un token inconnu. Les méthodes par sous-mots évitent ce problème en découpant les mots rares ou nouveaux en morceaux plus petits déjà connus.
+
+Question: How does WordPiece differ from BPE?
+Answer: Both build a vocabulary by merging pairs of symbols, but BPE merges the most frequent pair, while WordPiece picks the pair with the best score, which compares how often the pair appears together to how often its parts appear alone. WordPiece is the tokenizer used by BERT.
+
+Question : En quoi WordPiece diffère-t-il du BPE ?
+Réponse : Les deux construisent un vocabulaire en fusionnant des paires de symboles, mais le BPE fusionne la paire la plus fréquente, alors que WordPiece choisit la paire au meilleur score, qui compare la fréquence de la paire à celle de ses éléments pris séparément. WordPiece est le tokenizer utilisé par BERT.
+
+Question: What is SentencePiece?
+Answer: SentencePiece is a tokenizer library that trains subword models (BPE or Unigram) directly on raw text, without needing a pre-split into words. It treats spaces as an ordinary symbol, which makes it work for languages like Japanese or Chinese and lets it rebuild the original text exactly.
+
+Question : Qu'est-ce que SentencePiece ?
+Réponse : SentencePiece est une bibliothèque de tokenisation qui entraîne des modèles de sous-mots (BPE ou Unigram) directement sur le texte brut, sans découpage préalable en mots. Elle traite l'espace comme un symbole ordinaire, ce qui convient à des langues comme le japonais ou le chinois et permet de reconstruire exactement le texte d'origine.
+
+Question: What is byte-level BPE and why is it useful?
+Answer: Byte-level BPE starts from the 256 possible byte values instead of from Unicode characters, then learns merges on top of them. Any text, including emoji or rare scripts, can be encoded without an unknown token, which is why GPT-2 and many later models use it.
+
+Question : Qu'est-ce que le BPE au niveau des octets et pourquoi est-il utile ?
+Réponse : Le BPE au niveau des octets part des 256 valeurs d'octet possibles plutôt que des caractères Unicode, puis apprend des fusions par-dessus. N'importe quel texte, y compris les emojis ou les écritures rares, peut être encodé sans token inconnu, ce qui explique son usage dans GPT-2 et dans beaucoup de modèles suivants.
+
+Question: What trade-off does vocabulary size create?
+Answer: A larger vocabulary makes sequences shorter, because common words and pieces become single tokens, but it enlarges the embedding table and the output layer, and rare tokens get few training examples. A smaller vocabulary does the opposite, with longer sequences and more tokens to process per text.
+
+Question : Quel compromis la taille du vocabulaire crée-t-elle ?
+Réponse : Un grand vocabulaire raccourcit les séquences, car les mots et morceaux courants deviennent un seul token, mais il agrandit la table d'embeddings et la couche de sortie, et les tokens rares reçoivent peu d'exemples d'entraînement. Un petit vocabulaire fait l'inverse, avec des séquences plus longues et plus de tokens à traiter pour un même texte.
+
+Question: What are special tokens such as BOS, EOS and PAD?
+Answer: They are reserved vocabulary entries that carry structure instead of ordinary text: BOS marks the beginning of a sequence, EOS marks its end, and PAD fills shorter sequences so a batch has equal length. The model learns what the first two mean during training, while PAD should be ignored through masking.
+
+Question : Que sont les tokens spéciaux comme BOS, EOS et PAD ?
+Réponse : Ce sont des entrées réservées du vocabulaire qui portent de la structure plutôt que du texte : BOS marque le début d'une séquence, EOS sa fin, et PAD complète les séquences courtes pour que le lot ait une longueur uniforme. Le modèle apprend le sens des deux premiers pendant l'entraînement, tandis que PAD doit être ignoré grâce à un masque.
+
+Question: Why do we need a padding mask when batching sequences?
+Answer: Sequences in a batch have different lengths, so shorter ones are padded with a PAD token to form a rectangular tensor. A mask tells attention to ignore those PAD positions, and the loss should skip them too, otherwise the padding would change the results.
+
+Question : Pourquoi faut-il un masque de padding quand on regroupe des séquences en lot ?
+Réponse : Les séquences d'un lot ont des longueurs différentes, donc les plus courtes sont complétées par un token PAD pour former un tenseur rectangulaire. Un masque indique à l'attention d'ignorer ces positions, et la perte doit aussi les ignorer, sinon le remplissage fausserait les résultats.
+
+Question: What is the residual stream in a transformer?
+Answer: The residual stream is the vector each token carries through the network: every attention and feed-forward block reads from it and adds its output back to it. Seeing the model this way, as a shared channel that layers write into, is a popular way to analyze what each layer contributes.
+
+Question : Qu'est-ce que le flux résiduel dans un transformer ?
+Réponse : Le flux résiduel est le vecteur que chaque token transporte à travers le réseau : chaque bloc d'attention et de feed-forward y lit des informations et y rajoute son résultat. Voir le modèle ainsi, comme un canal commun dans lequel les couches écrivent, est une méthode courante pour analyser ce que chaque couche apporte.
+
+Question: What are scaling laws?
+Answer: Scaling laws are empirical findings that a language model's loss falls smoothly, following a power law, as you increase the model size, the amount of training data and the compute. They let researchers predict how well a bigger run will do from smaller experiments.
+
+Question : Que sont les lois d'échelle ?
+Réponse : Les lois d'échelle sont des constats empiriques selon lesquels la perte d'un modèle de langage diminue régulièrement, suivant une loi de puissance, quand on augmente la taille du modèle, la quantité de données et le calcul. Elles permettent de prévoir les résultats d'un gros entraînement à partir de petites expériences.
+
+Question: What did the Chinchilla paper find about training compute?
+Answer: It found that, for a fixed compute budget, model size and number of training tokens should grow together, roughly doubling the tokens each time the model size doubles. Many earlier large models were therefore undertrained, meaning a smaller model trained on more data could perform better.
+
+Question : Qu'a montré l'article Chinchilla sur le calcul d'entraînement ?
+Réponse : Il a montré que, pour un budget de calcul fixe, la taille du modèle et le nombre de tokens d'entraînement doivent croître ensemble, à peu près en doublant les tokens chaque fois que la taille double. Beaucoup de gros modèles antérieurs étaient donc sous-entraînés, et un modèle plus petit entraîné sur plus de données pouvait faire mieux.
+
+Question: What is beam search?
+Answer: Beam search keeps the k most probable partial sequences at each step instead of just one, and expands each of them before pruning again. It can find a higher-probability sentence than greedy decoding, and it suits tasks like translation or speech recognition, but in open-ended chat it tends to give bland, repetitive text.
+
+Question : Qu'est-ce que la recherche par faisceau (beam search) ?
+Réponse : La recherche par faisceau garde à chaque étape les k séquences partielles les plus probables au lieu d'une seule, puis les étend avant d'élaguer de nouveau. Elle peut trouver une phrase plus probable que le décodage glouton et convient à la traduction ou à la reconnaissance vocale, mais dans une conversation ouverte elle donne souvent un texte fade et répétitif.
+
+Question: What does a repetition penalty do?
+Answer: It lowers the score of tokens that already appeared in the text so far, which makes the model less likely to loop on the same words. If it is set too high it can hurt the output, because some words legitimately need to be repeated.
+
+Question : À quoi sert une pénalité de répétition ?
+Réponse : Elle diminue le score des tokens déjà apparus dans le texte, ce qui rend le modèle moins susceptible de boucler sur les mêmes mots. Si elle est trop forte, elle peut dégrader la sortie, car certains mots doivent légitimement se répéter.
+
+Question: How do stop sequences work during generation?
+Answer: The generation loop checks the output after each new token, and when it ends with a chosen stop string or token, such as the end-of-text token or a marker like a new user turn, it stops and usually removes that text. This lets you cut the model off at a clean boundary instead of waiting for the maximum length.
+
+Question : Comment fonctionnent les séquences d'arrêt pendant la génération ?
+Réponse : La boucle de génération vérifie la sortie après chaque nouveau token, et quand elle se termine par une chaîne ou un token d'arrêt choisi, comme le token de fin de texte ou un marqueur de nouveau tour de l'utilisateur, elle s'arrête et retire généralement ce texte. Cela permet de couper le modèle à une frontière propre au lieu d'attendre la longueur maximale.
+
+Question: Why does top-p adapt better to the model's confidence than top-k?
+Answer: Top-k always keeps the same number of candidates, even when the model is nearly certain or has many plausible options. Top-p keeps the smallest set of tokens whose probabilities add up to p, so it keeps few tokens when the distribution is sharp and more when it is flat.
+
+Question : Pourquoi le top-p s'adapte-t-il mieux à la confiance du modèle que le top-k ?
+Réponse : Le top-k garde toujours le même nombre de candidats, même quand le modèle est presque certain ou qu'il a beaucoup d'options plausibles. Le top-p garde le plus petit ensemble de tokens dont les probabilités totalisent p, donc il en garde peu quand la distribution est piquée et davantage quand elle est étalée.
+
+Question: What happens when you set the temperature close to zero?
+Answer: The logits are divided by the temperature before the softmax, so a very small value makes the top token dominate and the output approaches greedy decoding. A temperature of exactly zero would divide by zero, so many libraries and APIs treat it as a special case that simply picks the most likely token.
+
+Question : Que se passe-t-il quand on règle la température près de zéro ?
+Réponse : Les logits sont divisés par la température avant le softmax, donc une valeur très petite fait dominer le token le plus probable et la sortie se rapproche du décodage glouton. Une température exactement nulle ferait une division par zéro, donc beaucoup de bibliothèques et d'API la traitent comme un cas particulier qui choisit simplement le token le plus probable.
+
+Question: What are the prefill and decode phases of LLM inference?
+Answer: In prefill, the model processes the whole prompt at once and fills the KV cache, which can be done in parallel and is mostly limited by compute. In decode, it generates one token at a time, reading the weights and cache each step, which is mostly limited by memory bandwidth.
+
+Question : Quelles sont les phases de préremplissage et de décodage de l'inférence d'un LLM ?
+Réponse : Pendant le préremplissage, le modèle traite tout le prompt d'un coup et remplit le cache KV, ce qui se fait en parallèle et dépend surtout de la puissance de calcul. Pendant le décodage, il génère un token à la fois en relisant les poids et le cache à chaque étape, ce qui dépend surtout de la bande passante mémoire.
+
+Question: How large is the KV cache?
+Answer: For each token in each sequence, it stores a key and a value vector in every layer, so its size is about 2 times layers times KV heads times head dimension times bytes per value, multiplied by the number of tokens. It grows linearly with context length and with the number of simultaneous requests, so it can take as much GPU memory as the weights.
+
+Question : Quelle est la taille du cache KV ?
+Réponse : Pour chaque token de chaque séquence, il stocke un vecteur de clé et un vecteur de valeur dans chaque couche, donc sa taille est d'environ 2 fois le nombre de couches fois le nombre de têtes KV fois la dimension d'une tête fois les octets par valeur, multiplié par le nombre de tokens. Elle croît linéairement avec la longueur du contexte et le nombre de requêtes simultanées, et peut occuper autant de mémoire GPU que les poids.
+
+Question: What is the difference between pretraining and fine-tuning?
+Answer: Pretraining trains a model from scratch on a huge amount of general text with next-token prediction, so it learns language and broad knowledge. Fine-tuning then continues training that model on a much smaller, more specific dataset to adapt its behavior, such as following instructions or answering in a given style.
+
+Question : Quelle est la différence entre le préentraînement et l'ajustement fin ?
+Réponse : Le préentraînement entraîne un modèle à partir de zéro sur une énorme quantité de texte général avec la prédiction du token suivant, ce qui lui apprend la langue et des connaissances larges. L'ajustement fin poursuit ensuite l'entraînement sur un jeu de données bien plus petit et plus spécifique pour adapter son comportement, par exemple suivre des instructions ou répondre dans un style donné.
+
+Question: What is a chat template?
+Answer: A chat template is the rule that turns a list of messages with roles (system, user, assistant) into the single token sequence a chat model expects, using that model's special markers. Each model is fine-tuned with its own format, so using the wrong template can noticeably degrade its answers.
+
+Question : Qu'est-ce qu'un gabarit de conversation (chat template) ?
+Réponse : C'est la règle qui transforme une liste de messages avec des rôles (système, utilisateur, assistant) en la séquence de tokens unique qu'attend un modèle de chat, en utilisant les marqueurs spéciaux de ce modèle. Chaque modèle est ajusté avec son propre format, donc utiliser le mauvais gabarit peut dégrader nettement ses réponses.
+
+Question: Why is the loss often computed only on the assistant's reply in supervised fine-tuning?
+Answer: The goal is to teach the model how to answer, not to imitate the user's questions, so the prompt tokens are masked out of the loss and only the response tokens contribute. The model still reads the prompt as context, it just does not get penalized for predicting it.
+
+Question : Pourquoi calcule-t-on souvent la perte uniquement sur la réponse de l'assistant lors de l'ajustement supervisé ?
+Réponse : L'objectif est d'apprendre au modèle à répondre, pas à imiter les questions de l'utilisateur, donc les tokens du prompt sont exclus de la perte et seuls ceux de la réponse comptent. Le modèle lit quand même le prompt comme contexte, il n'est simplement pas pénalisé pour le prédire.
+
+Question: What is a reward model in RLHF?
+Answer: A reward model is a network trained on human rankings of model answers, so that it gives a higher score to the answer people preferred. The language model is then tuned with reinforcement learning to produce answers that score well, while a penalty keeps it from drifting too far from the original model.
+
+Question : Qu'est-ce qu'un modèle de récompense dans le RLHF ?
+Réponse : Un modèle de récompense est un réseau entraîné sur des classements humains de réponses, de sorte qu'il donne une meilleure note à la réponse que les gens préfèrent. Le modèle de langage est ensuite ajusté par apprentissage par renforcement pour produire des réponses bien notées, avec une pénalité qui l'empêche de trop s'éloigner du modèle d'origine.
+
+Question: What is DPO (direct preference optimization)?
+Answer: DPO trains a language model directly on pairs of preferred and rejected answers with a simple classification-style loss. It skips the separate reward model and the reinforcement learning loop of RLHF, which makes it simpler and more stable to run.
+
+Question : Qu'est-ce que la DPO (optimisation directe des préférences) ?
+Réponse : La DPO entraîne un modèle de langage directement sur des paires de réponses préférées et rejetées avec une perte simple de type classification. Elle évite le modèle de récompense séparé et la boucle d'apprentissage par renforcement du RLHF, ce qui la rend plus simple et plus stable à utiliser.
+
+Question: What is catastrophic forgetting?
+Answer: It is when a model fine-tuned on new data loses abilities it had before, because the weight updates overwrite what earlier training stored. Using a low learning rate, mixing in some of the old data, or training only small adapters such as LoRA helps reduce it.
+
+Question : Qu'est-ce que l'oubli catastrophique ?
+Réponse : C'est le phénomène où un modèle ajusté sur de nouvelles données perd des capacités qu'il avait avant, parce que les mises à jour des poids écrasent ce que l'entraînement précédent avait mémorisé. Un faible taux d'apprentissage, un mélange avec une partie des anciennes données ou l'entraînement de petits adaptateurs comme LoRA aident à le limiter.
+
+Question: Why does LoRA need much less memory than full fine-tuning?
+Answer: LoRA freezes the original weights and trains only small low-rank matrices added to some layers, so there are far fewer trainable parameters. That means the gradients and optimizer states, which are large in full fine-tuning, only have to be stored for those few parameters.
+
+Question : Pourquoi LoRA demande-t-il beaucoup moins de mémoire que l'ajustement fin complet ?
+Réponse : LoRA gèle les poids d'origine et n'entraîne que de petites matrices de faible rang ajoutées à certaines couches, donc il y a bien moins de paramètres à entraîner. Les gradients et les états de l'optimiseur, volumineux en ajustement fin complet, ne sont alors stockés que pour ces quelques paramètres.
+
+Question: How much memory do a model's weights need?
+Answer: Multiply the number of parameters by the bytes per parameter: about 4 for float32, 2 for float16 or bfloat16, 1 for int8 and 0.5 for 4-bit. So a 7-billion-parameter model needs about 14 GB in 16-bit and roughly 3.5 GB in 4-bit, before counting the KV cache and activations.
+
+Question : De combien de mémoire les poids d'un modèle ont-ils besoin ?
+Réponse : On multiplie le nombre de paramètres par le nombre d'octets par paramètre : environ 4 pour le float32, 2 pour le float16 ou le bfloat16, 1 pour l'int8 et 0,5 pour le 4 bits. Un modèle de 7 milliards de paramètres demande donc environ 14 Go en 16 bits et près de 3,5 Go en 4 bits, sans compter le cache KV ni les activations.
+
+Question: What is knowledge distillation?
+Answer: In distillation, a small student model is trained to imitate the output probabilities of a larger teacher model instead of only the correct labels. The teacher's full distribution carries more information about which wrong answers are close, so the student ends up better than if it learned from labels alone.
+
+Question : Qu'est-ce que la distillation de connaissances ?
+Réponse : Dans la distillation, un petit modèle élève est entraîné à imiter les probabilités de sortie d'un modèle professeur plus grand, plutôt que seulement les bonnes étiquettes. La distribution complète du professeur contient plus d'informations sur les mauvaises réponses proches, donc l'élève devient meilleur que s'il apprenait uniquement à partir des étiquettes.
+
+Question: How do embeddings enable semantic search?
+Answer: A text embedding model maps each text to a vector so that texts with similar meaning end up close together. To search, you embed the query and compare it with the stored vectors, usually with cosine similarity, then return the nearest ones even if they share no exact words.
+
+Question : Comment les embeddings permettent-ils la recherche sémantique ?
+Réponse : Un modèle d'embedding de texte associe à chaque texte un vecteur, de sorte que les textes de sens proche se retrouvent proches. Pour chercher, on calcule l'embedding de la requête et on le compare aux vecteurs stockés, généralement avec la similarité cosinus, puis on renvoie les plus proches même s'ils n'ont aucun mot en commun.
+
+Question: Why do RAG systems split documents into chunks?
+Answer: Documents are usually too long to embed as one vector or to paste fully into the prompt, so they are cut into passages of a few hundred tokens. Retrieval then returns only the most relevant chunks, and chunk size is a trade-off: too small loses context, too large dilutes the match and wastes prompt space.
+
+Question : Pourquoi les systèmes RAG découpent-ils les documents en morceaux ?
+Réponse : Les documents sont souvent trop longs pour être représentés par un seul vecteur ou collés en entier dans le prompt, donc on les coupe en passages de quelques centaines de tokens. La recherche ne renvoie alors que les morceaux les plus pertinents, et leur taille est un compromis : trop petits, ils perdent le contexte, trop grands, ils diluent la correspondance et gaspillent de la place dans le prompt.
+
+Question: What is approximate nearest neighbor search?
+Answer: Comparing a query with every stored vector gets slow for millions of vectors, so approximate nearest neighbor methods use index structures that find very close vectors without checking all of them. They trade a small chance of missing the exact best match for a large gain in speed, and are the core of vector databases.
+
+Question : Qu'est-ce que la recherche approximative des plus proches voisins ?
+Réponse : Comparer une requête à tous les vecteurs stockés devient lent avec des millions de vecteurs, donc les méthodes approximatives utilisent des structures d'index qui trouvent des vecteurs très proches sans tous les examiner. Elles échangent un faible risque de rater le meilleur résultat exact contre un gain de vitesse important, et elles sont au cœur des bases de données vectorielles.
+
+Question: When is RAG a better choice than fine-tuning for adding knowledge?
+Answer: RAG is usually better for facts that change or must be traceable, because you update the document store instead of retraining, and you can show which passages were used. Fine-tuning is better for changing the model's style, format or skills, and it is a weak way to teach it many new facts reliably.
+
+Question : Quand le RAG est-il préférable à l'ajustement fin pour ajouter des connaissances ?
+Réponse : Le RAG est généralement préférable pour des faits qui changent ou qui doivent être traçables, car on met à jour la base de documents au lieu de réentraîner, et on peut montrer les passages utilisés. L'ajustement fin convient mieux pour changer le style, le format ou les compétences du modèle, et c'est une méthode peu fiable pour lui apprendre beaucoup de nouveaux faits.
+
+Question: Why do language models hallucinate?
+Answer: A language model is trained to produce plausible next tokens, not to check facts, so when it lacks knowledge it can still generate fluent text that sounds right. Training data gaps, rare facts and decoding that samples unlikely continuations all make this more likely.
+
+Question : Pourquoi les modèles de langage hallucinent-ils ?
+Réponse : Un modèle de langage est entraîné à produire des tokens suivants plausibles, pas à vérifier des faits, donc quand il manque de connaissances il peut quand même générer un texte fluide qui paraît juste. Les lacunes dans les données, les faits rares et un échantillonnage qui choisit des suites peu probables rendent cela plus fréquent.
+
+Question: Can token probabilities tell us whether an answer is correct?
+Answer: Only partly. A high probability means the model finds the text likely, not that it is true, and fine-tuned chat models are often overconfident, but for some tasks, such as multiple-choice questions, the probabilities of larger models are reasonably well calibrated.
+
+Question : Les probabilités des tokens indiquent-elles si une réponse est correcte ?
+Réponse : Seulement en partie. Une probabilité élevée signifie que le modèle trouve le texte vraisemblable, pas qu'il est vrai, et les modèles de chat ajustés sont souvent trop confiants, mais pour certaines tâches, comme les questions à choix multiples, les probabilités des grands modèles sont assez bien calibrées.
+
+Question: What does it mean for a model to be calibrated?
+Answer: A model is calibrated when its stated confidence matches how often it is right: among all answers given with 80 percent confidence, about 80 percent should be correct. A model can be accurate but badly calibrated, and a simple fix such as temperature scaling can often improve calibration without changing which answer it picks.
+
+Question : Que signifie qu'un modèle soit calibré ?
+Réponse : Un modèle est calibré quand sa confiance affichée correspond à sa fréquence de réussite : parmi toutes les réponses données avec 80 % de confiance, environ 80 % devraient être correctes. Un modèle peut être précis mais mal calibré, et une correction simple comme la mise à l'échelle par la température peut souvent améliorer la calibration sans changer la réponse choisie.
+
+Question: How can a language model be made to say it is unsure?
+Answer: One way is to train or prompt it to abstain or answer "I don't know" when it lacks evidence, for example using examples where that is the correct answer. Another is to ask the model to estimate the probability that its own answer is true, or to compare several sampled answers and flag disagreement, and research shows these self-estimates are useful but imperfect.
+
+Question : Comment amener un modèle de langage à dire qu'il n'est pas sûr ?
+Réponse : Une façon est de l'entraîner ou de lui demander de s'abstenir ou de répondre « je ne sais pas » quand il manque d'éléments, par exemple avec des exemples où c'est la bonne réponse. Une autre est de lui faire estimer la probabilité que sa propre réponse soit vraie, ou de comparer plusieurs réponses échantillonnées pour repérer les désaccords, et les recherches montrent que ces auto-estimations sont utiles mais imparfaites.
+
+Question: Why can't you compare the perplexity of models that use different tokenizers?
+Answer: Perplexity is computed per token, and a tokenizer with a larger vocabulary splits the same text into fewer tokens, so each token carries more information and is harder to predict. To compare fairly, normalize by something shared such as bits per character or bits per byte on the same text.
+
+Question : Pourquoi ne peut-on pas comparer la perplexité de modèles qui utilisent des tokenizers différents ?
+Réponse : La perplexité est calculée par token, et un tokenizer à plus grand vocabulaire découpe le même texte en moins de tokens, donc chaque token porte plus d'information et est plus difficile à prédire. Pour comparer équitablement, on normalise par une quantité commune comme les bits par caractère ou les bits par octet sur le même texte.
+
+Question: What is benchmark contamination?
+Answer: It happens when the questions or answers of a test set appear in the training data, so a high score may reflect memorization instead of ability. Filtering the training data against known benchmarks and keeping a private held-out test set are the usual defenses.
+
+Question : Qu'est-ce que la contamination d'un benchmark ?
+Réponse : Elle survient quand les questions ou les réponses d'un jeu de test apparaissent dans les données d'entraînement, si bien qu'un bon score peut refléter de la mémorisation plutôt que de la compétence. Filtrer les données d'entraînement par rapport aux benchmarks connus et garder un jeu de test privé sont les défenses habituelles.
+
+Question: What is continuous batching in LLM serving?
+Answer: Requests finish at different times because their outputs have different lengths, so instead of waiting for a whole batch to complete, the server removes finished requests and adds new ones after every generation step. This keeps the GPU busy and raises throughput a lot compared with static batching.
+
+Question : Qu'est-ce que le traitement par lots continu (continuous batching) dans le déploiement des LLM ?
+Réponse : Les requêtes se terminent à des moments différents car leurs sorties n'ont pas la même longueur, donc au lieu d'attendre la fin de tout un lot, le serveur retire les requêtes terminées et en ajoute de nouvelles après chaque étape de génération. Le GPU reste ainsi occupé et le débit augmente nettement par rapport à un lot statique.
+
+Question: What is the difference between latency and throughput when serving a model?
+Answer: Latency is how long one request takes, for example the time to the first token or per token, while throughput is the total work done per second across all requests, such as tokens per second. Larger batches usually raise throughput but make each individual request slower, so you tune the balance for your use case.
+
+Question : Quelle est la différence entre latence et débit dans le déploiement d'un modèle ?
+Réponse : La latence est le temps que prend une requête, par exemple jusqu'au premier token ou par token, alors que le débit est la quantité totale de travail par seconde pour toutes les requêtes, comme les tokens par seconde. Des lots plus gros augmentent généralement le débit mais ralentissent chaque requête individuelle, donc on règle l'équilibre selon l'usage.
+
+Question: Why does training need much more GPU memory than inference?
+Answer: Besides the weights, training stores gradients, optimizer states (Adam keeps two extra values per parameter) and the activations needed for backpropagation. With mixed-precision Adam this is often around 16 bytes per parameter before activations, versus about 2 bytes per parameter to just run the model in 16-bit.
+
+Question : Pourquoi l'entraînement demande-t-il beaucoup plus de mémoire GPU que l'inférence ?
+Réponse : En plus des poids, l'entraînement stocke les gradients, les états de l'optimiseur (Adam garde deux valeurs supplémentaires par paramètre) et les activations nécessaires à la rétropropagation. Avec Adam en précision mixte, cela représente souvent environ 16 octets par paramètre avant les activations, contre environ 2 octets par paramètre pour simplement exécuter le modèle en 16 bits.
+
+Question: What is mixed-precision training, and why is bfloat16 popular?
+Answer: Mixed precision runs most computations in 16-bit numbers to save memory and time, while keeping some values, such as the master weights, in 32-bit. bfloat16 has the same range of values as float32 with less precision, so it rarely overflows and usually does not need the loss scaling that float16 requires.
+
+Question : Qu'est-ce que l'entraînement en précision mixte, et pourquoi le bfloat16 est-il populaire ?
+Réponse : La précision mixte effectue la plupart des calculs en nombres de 16 bits pour économiser mémoire et temps, tout en gardant certaines valeurs, comme les poids maîtres, en 32 bits. Le bfloat16 couvre la même plage de valeurs que le float32 avec moins de précision, donc il déborde rarement et n'a généralement pas besoin de la mise à l'échelle de la perte qu'exige le float16.
+
+Question: What is gradient checkpointing?
+Answer: Normally all intermediate activations are kept for the backward pass, which uses a lot of memory. With gradient checkpointing, only some are saved and the rest are recomputed when needed, so you trade extra computation, roughly one more forward pass, for much lower memory.
+
+Question : Qu'est-ce que le gradient checkpointing ?
+Réponse : Normalement, toutes les activations intermédiaires sont conservées pour la passe arrière, ce qui consomme beaucoup de mémoire. Avec le gradient checkpointing, seules certaines sont sauvegardées et les autres sont recalculées au besoin, donc on échange du calcul supplémentaire, environ une passe avant de plus, contre une mémoire bien plus faible.
+
+Question: Why did recurrent neural networks struggle with long texts?
+Answer: An RNN reads one token at a time and must squeeze everything it has seen into a single hidden state, so details from far back fade. Gradients also shrink as they are passed back through many steps, which makes long-range dependencies hard to learn, and the sequential steps cannot be parallelized across time.
+
+Question : Pourquoi les réseaux de neurones récurrents avaient-ils du mal avec les textes longs ?
+Réponse : Un RNN lit un token à la fois et doit résumer tout ce qu'il a vu dans un seul état caché, donc les détails lointains s'estompent. Les gradients diminuent aussi en remontant à travers de nombreuses étapes, ce qui rend les dépendances à longue portée difficiles à apprendre, et les étapes séquentielles ne se parallélisent pas dans le temps.
+
+Question: What is an LSTM and what problem did it address?
+Answer: An LSTM, introduced in 1997, is a recurrent network whose cell keeps a memory that gates control: a forget gate, an input gate and an output gate decide what to erase, store and reveal. This design eases the vanishing gradient problem, so it can remember information over much longer spans than a plain RNN.
+
+Question : Qu'est-ce qu'un LSTM et quel problème résolvait-il ?
+Réponse : Un LSTM, introduit en 1997, est un réseau récurrent dont la cellule garde une mémoire contrôlée par des portes : une porte d'oubli, une porte d'entrée et une porte de sortie décident ce qu'il faut effacer, stocker et exposer. Cette conception atténue le problème de disparition du gradient, ce qui lui permet de retenir l'information sur des durées bien plus longues qu'un RNN simple.
+
+Question: What was the 2017 paper "Attention Is All You Need"?
+Answer: It introduced the transformer, a sequence model built only from attention and feed-forward layers, with no recurrence or convolution. It was first applied to machine translation and became the basis for nearly all modern large language models.
+
+Question : Qu'était l'article « Attention Is All You Need » de 2017 ?
+Réponse : Il a introduit le transformer, un modèle de séquences construit uniquement avec des couches d'attention et de feed-forward, sans récurrence ni convolution. Il a d'abord été appliqué à la traduction automatique, puis est devenu la base de presque tous les grands modèles de langage actuels.
+
+Question: Why did transformers replace RNNs for language modeling?
+Answer: During training, a transformer processes all positions of a sequence in parallel, which uses GPUs much more efficiently than an RNN's step-by-step computation. Attention also lets any token connect directly to any earlier one, which makes long-range relationships easier to learn.
+
+Question : Pourquoi les transformers ont-ils remplacé les RNN en modélisation du langage ?
+Réponse : Pendant l'entraînement, un transformer traite toutes les positions d'une séquence en parallèle, ce qui exploite bien mieux les GPU que le calcul pas à pas d'un RNN. L'attention permet aussi à n'importe quel token de se relier directement à un token antérieur, ce qui facilite l'apprentissage des relations à longue portée.
+
+Question: What is FlashAttention?
+Answer: FlashAttention is an exact implementation of attention that is organized around GPU memory traffic: it processes the computation in tiles that fit in fast on-chip memory and avoids writing the full attention matrix to slower memory. It gives the same result as standard attention but runs faster and uses less memory.
+
+Question : Qu'est-ce que FlashAttention ?
+Réponse : FlashAttention est une implémentation exacte de l'attention, organisée autour des échanges avec la mémoire du GPU : elle calcule par blocs qui tiennent dans la mémoire rapide de la puce et évite d'écrire toute la matrice d'attention dans une mémoire plus lente. Elle donne le même résultat que l'attention standard, mais va plus vite et utilise moins de mémoire.
+
+Question: What is a mixture-of-experts model?
+Answer: In a mixture-of-experts model, some feed-forward layers are replaced by several parallel expert networks, and a router sends each token to only a few of them. The model has many total parameters but uses only a fraction per token, for example Mixtral has about 47 billion parameters but about 13 billion are active per token.
+
+Question : Qu'est-ce qu'un modèle à mélange d'experts ?
+Réponse : Dans un modèle à mélange d'experts, certaines couches feed-forward sont remplacées par plusieurs réseaux experts en parallèle, et un routeur envoie chaque token vers quelques-uns seulement. Le modèle a beaucoup de paramètres au total mais n'en utilise qu'une fraction par token : par exemple, Mixtral compte environ 47 milliards de paramètres dont environ 13 milliards sont actifs par token.
+
+Question: What is grouped-query attention?
+Answer: In grouped-query attention, several query heads share one key and value head, instead of each query head having its own as in multi-head attention. This shrinks the KV cache and speeds up decoding while keeping quality close to full multi-head attention.
+
+Question : Qu'est-ce que l'attention par groupes de requêtes ?
+Réponse : Dans l'attention par groupes de requêtes, plusieurs têtes de requête partagent une même tête de clés et de valeurs, au lieu que chaque tête de requête ait la sienne comme dans l'attention multi-têtes. Cela réduit le cache KV et accélère le décodage tout en gardant une qualité proche de l'attention multi-têtes complète.
+
+Question: What is speculative decoding?
+Answer: A small, fast draft model proposes several tokens ahead, and the large model checks all of them in a single parallel pass, keeping the ones it agrees with. With a correct acceptance rule, the output distribution is the same as the large model alone, but generation can be two to three times faster.
+
+Question : Qu'est-ce que le décodage spéculatif ?
+Réponse : Un petit modèle brouillon rapide propose plusieurs tokens à l'avance, et le gros modèle les vérifie tous en une seule passe parallèle, en gardant ceux qu'il valide. Avec une règle d'acceptation correcte, la distribution de sortie est la même que celle du gros modèle seul, mais la génération peut être deux à trois fois plus rapide.
+
+Question: What is weight tying in a language model?
+Answer: Weight tying reuses the input embedding matrix as the output projection that produces the logits, so one matrix serves both roles. It removes a large block of parameters, which matters in small models where the vocabulary matrices are a big share of the total, and it often slightly improves perplexity.
+
+Question : Qu'est-ce que le partage de poids (weight tying) dans un modèle de langage ?
+Réponse : Le partage de poids réutilise la matrice d'embeddings d'entrée comme projection de sortie qui produit les logits, donc une seule matrice joue les deux rôles. Il supprime un gros bloc de paramètres, ce qui compte dans les petits modèles où les matrices du vocabulaire représentent une grande part du total, et il améliore souvent un peu la perplexité.
